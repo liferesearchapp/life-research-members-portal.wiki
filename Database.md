@@ -2,13 +2,17 @@
 
 The database schema is slowly integrating the previous schema used by the LIFE Research Institute, with some modifications.
 
-Here is the new schema so far:
+Here is the new schema for **Members** :
 
 [[images/sql-schema-1.png|SQL Schema 1]]
 
-These relationships also exist, but the design for them is not complete.
+The schema for **Partners**
 
-[[images/sql-schema-2.png|SQL Schema 2]]
+[[images/partnership.png|SQL Schema 2]]
+
+The schema for **Products**
+
+[[images/product.png|SQL Schema 2]]
 
 The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
 
@@ -16,13 +20,13 @@ For creating these diagrams, [DrawSQL](https://drawsql.app/) is a good tool, alt
 
 # Azure SQL Server
 
-This application is using an SQL Server hosted by Azure. To manage the database, login to the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) and select *SQL Databases*, there you will see a list of databases you have access to. Clicking on a database will bring you to the management interface.
+This application is using an SQL Server hosted by Azure. To manage the database, login to the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) and select _SQL Databases_, there you will see a list of databases you have access to. Clicking on a database will bring you to the management interface.
 
 Take note of the server name, something like `life-server.database.windows.net`. This will be needed to connect a management tool to the server.
 
 The database password is only visible when it is first created, however it can be reset at this interface. You can also get the connection string here, which is necessary for the app to connect.
 
-If making a new database, ensure the *Compute and Storage* setting is set to *DTU based purchasing model* -> *basic* to minimize cost.
+If making a new database, ensure the _Compute and Storage_ setting is set to _DTU based purchasing model_ -> _basic_ to minimize cost.
 
 # Editing The Database (SSMS)
 
@@ -32,15 +36,15 @@ To connect to the SQL server using SSMS, simply enter the server name, username,
 
 [[/images/ssms-login.png|SSMS Login]]
 
-Once connected, expand the server -> Databases -> life-database -> Tables to see all tables in the database. 
+Once connected, expand the server -> Databases -> life-database -> Tables to see all tables in the database.
 
-You can always execute SQL queries on the database using the *New Query* button.
+You can always execute SQL queries on the database using the _New Query_ button.
 
 Right clicking on a table will allow you to edit the design, select the top 1000 rows, or edit the top 200 rows. [These numbers can be adjusted to allow you to edit larger tables](https://blog.discountasp.net/how-to-change-the-default-value-of-select-top-rows-in-sql-server-management-studio/).
 
 [[/images/ssms-right-click.png|SSMS Right Click]]
 
-Selecting *New Table* will bring you to the design GUI.
+Selecting _New Table_ will bring you to the design GUI.
 
 The table's name can be changed on the far right.
 
@@ -48,21 +52,21 @@ You can add columns and their types in the main work area.
 
 ## Primary Key
 
-To make a column into an auto incrementing primary key, right click the column and select *Set Primary Key*.
+To make a column into an auto incrementing primary key, right click the column and select _Set Primary Key_.
 
-Then locate *Identity Specification* -> *(Is Identity)* at the bottom of the screen and change to *Yes*.
+Then locate _Identity Specification_ -> _(Is Identity)_ at the bottom of the screen and change to _Yes_.
 
 [[/images/ssms-new-table.png|SSMS New Table]]
 
 ## Foreign Key
 
-To assign a column as a foreign key, right click the column and select *Relationships*.
+To assign a column as a foreign key, right click the column and select _Relationships_.
 
-In the popup, select *Add*.
+In the popup, select _Add_.
 
 Rename the constraint using the form FK_this_table_that_table to indicate the two connected tables.
 
-Click the ellipsis next to *Tables And Columns Specifications*.
+Click the ellipsis next to _Tables And Columns Specifications_.
 
 On the left, select the table you want this key to link to, then the specific column name.
 
@@ -74,11 +78,11 @@ Finally, set appropriate Delete and Update rules for when the foreign key is del
 
 ## Unique Key
 
-To ensure a column contains a unique value, you can add a Unique Constraint by right clicking a column and selecting *Indexes / Keys*.
+To ensure a column contains a unique value, you can add a Unique Constraint by right clicking a column and selecting _Indexes / Keys_.
 
-In the popup, change the *Type* to *Unique Key*.
+In the popup, change the _Type_ to _Unique Key_.
 
-Change *Columns* to the unique column, or to a group of columns to create a unique tuple.
+Change _Columns_ to the unique column, or to a group of columns to create a unique tuple.
 
 Change the name to UK_this_table_unique_col to indicate it is a unique constraint on unique_col.
 
@@ -86,7 +90,7 @@ Change the name to UK_this_table_unique_col to indicate it is a unique constrain
 
 ## Check Constraint
 
-Sometimes we want to implement checks before allowing an operation to proceed. 
+Sometimes we want to implement checks before allowing an operation to proceed.
 
 For example, the `keyword` table has a check to ensure there are no more than 10 entries containing the same member_id, as a member can have a maximum of 10 keywords.
 
@@ -94,7 +98,7 @@ If we want to be able to perform a count in a check constraint, we'll need a Fun
 
 We can just make a simple SQL query to produce a function that counts the number of instances in the keyword table given a member id.
 
-We click *New Query* to open the editor, input the following, then press *Execute*:
+We click _New Query_ to open the editor, input the following, then press _Execute_:
 
 ```sql
 CREATE FUNCTION has_keyword_count(@member_id int)
@@ -107,11 +111,11 @@ BEGIN
 END
 ```
 
-The Function can now be found under *Programmability* -> *Functions* -> *Scalar-valued Functions*.
+The Function can now be found under _Programmability_ -> _Functions_ -> _Scalar-valued Functions_.
 
-Now to add the check constraint to a table, right click the table in design mode and select *Check Constraints*, then select *Add*.
+Now to add the check constraint to a table, right click the table in design mode and select _Check Constraints_, then select _Add_.
 
-We input the following into *Expression*
+We input the following into _Expression_
 
 `has_keyword_count(member_id) <= 10`
 
