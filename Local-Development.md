@@ -1,0 +1,75 @@
+# Requirements
+
+- [Node.js](https://nodejs.org) (includes node package manager)
+- Any web browser
+
+# Recommended Environment
+
+[VS Code](https://code.visualstudio.com/) with the following extensions:
+
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) linter - this will give helpful warnings using the dev dependencies `eslint` and `eslint-config-next` already included in `package.json`.
+- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) code formatter - set this as your default formatter and enable format on save
+- [Prisma](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma) syntax highlighting for prisma schema files
+- [SCSS Intellisense](https://marketplace.visualstudio.com/items?itemName=mrmlnc.vscode-scss) Intellisense for SCSS files (code completion, hover tooltips, signature help)
+- [CSS Variable Autocomplete](https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables) Autocomplete for CSS variables like `var(--volcano-5)`, useful for browsing colors from [`src/styles/_antd-colors.scss`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/styles/_antd-colors.scss)
+
+[SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) For editing the database.
+
+A minimum of two desktop browsers and one mobile browser, for manual testing.
+
+# Recommended Documentation
+
+- [React.js](https://reactjs.org/docs/hello-world.html)
+- [Next.js](https://nextjs.org/learn/foundations/about-nextjs)
+- [Prisma](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
+
+# Hosting Locally
+
+1\. Fork this repo, then clone it onto your own machine.
+
+2\. In the root directory of the application, run `npm i` to install dependencies.
+
+3\. Get the database connection string. In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
+
+4\. Add a file named `.env` to the root directory that contains `DATABASE_URL=<database connection string>`.
+
+Example `.env` file:
+```.env
+DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
+```
+
+5\. To run in development mode (automatic reloads on change): `npm run dev`
+
+The app can be found at `http://localhost:3000` in a web browser.
+
+Optional: To test a production build:
+
+`npm run build`
+
+`npm run start`
+
+# Steps to Add a Feature
+
+Some of these steps may not be necessary depending on the feature, and many steps can be done in different orders.
+
+## Database Modification
+1. Design new database relationships
+2. Add new relationships to the database schema via SSMS
+3. Pull the new schema using `npx prisma db pull`
+4. Generate the new Prisma client using `npx prisma generate`
+
+## Backend API Route
+1. Create the API route by adding a file to `src/pages/api`
+2. Add the API route to `src/routing/api-routes`
+3. Add a function that extracts the relevant data from the database using Prisma
+4. Export the return type and parameter types of the function (may be able to reuse the return type of another function)
+5. Export a default function that handles the HTTP request and checks the correct permissions
+
+## Frontend Service and Interface
+1. Add a service function under `src/services` that calls the new route, handles errors and notifications, and has the correct parameter and return type imported from the backend
+2. Add a new frontend page route under `src/pages` with appropriate auth guards if necessary
+3. Add the new route to `src/routing/page-routes`
+4. Add a way to navigate to the new page
+5. Add React components to the new page
+
+Try to break it 🔨 
