@@ -1,0 +1,19 @@
+Welcome to the life-research-members-portal wiki!
+
+This is a web application developed for the [LIFE Research Institute](https://www.uottawa.ca/research-innovation/life).
+
+The purpose of the application is to allow both members and administrators to manage member information.
+
+This documentation provides an explanation of how the app works, and how to continue development.
+
+Here is a list of sections in the order they are meant to be read:
+
+|Section|Description|
+|---|---|
+|[[Local Development\|Local Development]]|Instructions and recommendations on how to set up a local development environment and add features|
+|[[Database\|Database]]|A description of the existing database and how to modify it|
+|[[Prisma\|Prisma]]|A description of the Prisma ORM and how to use it|
+|[[Authentication\|Authentication]]|A description of authentication at every layer|
+|[[Backend\|Backend]]|A description of how to implement API endpoints and a list of existing endpoints|
+|[[Frontend\|Frontend]]|A description of frontend services, routing, and components|
+|[[Deployment via Heroku\|Deployment via Heroku]]|Instructions for deploying and managing the application on Heroku|
