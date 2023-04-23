@@ -1,0 +1,437 @@
+# Overview
+
+This document relates to all files within the [`src`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src) directory, excluding those covered in [[Backend|Backend]] and [[Authentication|Authentication]]. Please see those sections before reading this one, as some of the concepts discussed are used here.
+
+The [Ant Design](https://ant.design/) UI library was used for some pre-made components.
+
+# Services
+
+This section relates to the files within [`src/services`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/services).
+
+These files contain functions for communicating with the backend. These functions perform HTTP requests, add the correct headers, handle errors, and create notifications. Some functions are wrapped in a [React Hook](https://reactjs.org/docs/hooks-intro.html) for single fetches, like fetching profile data. Some functions are wrapped in a [React Context](https://reactjs.org/docs/context.html) to make data accessible to all components, like the list of all keywords.
+
+The [`src/services/notifications/notifications.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/notifications/notification.ts) file contains a thin wrapper for [Ant Design Messages](https://ant.design/components/message). These are used to notify the user of loading, success, and errors.
+
+
+## Simple service function
+
+Here's an example of the function to register an account:
+
+[`src/services/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/register-account.ts)
+```typescript
+import type { RegisterAccountParams, RegisterAccountRes } from "../pages/api/register-account";
+import ApiRoutes from "../routing/api-routes";
+import { en } from "./context/language-ctx";
+import getAuthHeader from "./headers/auth-header";
+import { contentTypeJsonHeader } from "./headers/content-type-headers";
+import Notification from "./notifications/notification";
+
+export default async function registerAccount(
+  params: RegisterAccountParams
+): Promise<RegisterAccountRes | null> {
+  const authHeader = await getAuthHeader();
+  if (!authHeader) return null;
+
+  const notification = new Notification();
+  try {
+    notification.loading(en ? "Registering Account..." : "Compte d'enregistrement...");
+    const res = await fetch(ApiRoutes.registerAccount, {
+      method: "PUT",
+      headers: { ...authHeader, ...contentTypeJsonHeader },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) throw await res.text();
+    notification.success();
+    return await res.json();
+  } catch (e: any) {
+    notification.error(e);
+    return null;
+  }
+}
+```
+
+This function does the following:
+
+- Defines the correct parameter type and return type (imported from the backend file).
+- Gets the authorization header containing the access token
+- Displays a "registering account" notification
+- Makes the HTTP request with the correct method, headers, and stringified body.
+- Checks the return status of the request (`res.ok` means status is 200)
+- If successful: displays a success notification and returns the result
+- If not successful: displays an error notification and returns `null` (`notification.error` also logs the error to the console)
+
+## Service Hook
+
+Here's an example of the hook to retrieve an account profile:
+
+[`src/services/use-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/use-account.ts)
+```typescript
+import { useEffect, useState } from "react";
+import ApiRoutes from "../routing/api-routes";
+import getAuthHeader from "./headers/auth-header";
+import type { AccountInfo } from "./_types";
+
+export default function useAccount(id: number) {
+  const [account, setAccount] = useState<AccountInfo | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  async function fetchAccount(id: number) {
+    try {
+      const authHeader = await getAuthHeader();
+      if (!authHeader) return;
+      setLoading(true);
+      const result = await fetch(ApiRoutes.account(id), { headers: authHeader });
+      if (!result.ok) return console.error(await result.text());
+      const account = await result.json();
+      setAccount(account);
+    } catch (e: any) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchAccount(id);
+  }, [id]);
+
+  function refresh() {
+    fetchAccount(id);
+  }
+
+  return { account, setAccount, loading, refresh };
+}
+```
+
+The hook wraps a simple service function, but provides a state variable for React components to use, which will re-render the UI on change. 
+
+The hook also provides a mechanism to let components know if the data is loading. 
+
+It also provides a mechanism to overwrite the account in local memory, in the case we have updated the account using another service function, which returned the new value.
+
+And finally it provides a function to re-fetch the account data.
+
+The syntax for using the hook is just:
+
+```typescript
+const { account, setAccount, loading, refresh } = useAccount(id);
+```
+
+You can see this hook being used in [`src/components/accounts/account-profile.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/accounts/account-profile.tsx)
+
+## Service Contexts
+
+[React Contexts](https://reactjs.org/docs/context.html) provide a way to easily cache data and share it between components. This is useful for immediately fetching tables that are not expected to change, such as the list of all faculties, and the list of all member types. 
+
+As this application was designed with a small database in mind, the list of all members, the list of all keywords, and the list of all accounts (if the user is an admin) are also fetched and cached on application load, to make the experience faster for the user.
+
+A context is also responsible for managing the current user, as discussed in [[Authentication|Authentication]].
+
+There is also a context that manages the user's preferred language, and stores the value in local storage to ensure it remains the same across sessions. [`src/services/context/language-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/language-ctx.tsx)
+
+Finally there is a context that manages if the user has unsaved changes, and prevents navigation with a save changes prompt. [`src/services/context/save-changes-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/save-changes-ctx.tsx)
+
+Here's the context that fetches the list of faculties [`src/services/context/faculties-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/faculties-ctx.tsx):
+
+First we create the simple service function, no need for loading or success notifications since this will be happening in the background:
+
+```typescript
+async function fetchAllFaculties(): Promise<faculty[]> {
+  try {
+    const res = await fetch(ApiRoutes.allFaculties);
+    if (!res.ok) throw await res.text();
+    return await res.json();
+  } catch (e: any) {
+    new Notification().error(e);
+    return [];
+  }
+}
+```
+
+Then we create a context that defines what data and functions are exposed:
+
+```typescript
+export const FacultiesCtx = createContext<{
+  faculties: faculty[];
+  refresh: () => void;
+}>(null as any);
+```
+
+You can provide a default value instad of `null`, but there's not much point as the default value should never be accessible.
+
+Then we create a provider, which is a React component that will manage the context and provide it to all of it's children.
+
+```jsx
+export const FacultiesCtxProvider: FC<PropsWithChildren> = ({ children }) => {
+  const [faculties, setFaculties] = useState<faculty[]>([]);
+  const { en } = useContext(LanguageCtx);
+
+  async function getFaculties() {
+    setFaculties((await fetchAllFaculties()).sort(en ? enSorter : frSorter));
+  }
+
+  useEffect(() => {
+    getFaculties();
+  }, []);
+
+  useEffect(() => {
+    setFaculties((prev) => [...prev].sort(en ? enSorter : frSorter));
+  }, [en]);
+
+  function refresh() {
+    getFaculties();
+  }
+
+  return <FacultiesCtx.Provider value={{ faculties, refresh }}>{children}</FacultiesCtx.Provider>;
+};
+```
+
+To integrate the context into the application, we simply wrap the entire app in this component. But since there are quite a few contexts, we bundle them into a single component in [`src/services/context/_ctx-bundler.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/_ctx-bundler.tsx)
+
+```jsx
+const AllContextProviders: FC<PropsWithChildren> = [
+  ActiveAccountCtxProvider,
+  LanguageCtxProvider,
+  MemberTypesCtxProvider,
+  FacultiesCtxProvider,
+  SaveChangesCtxProvider,
+  AllKeywordsCtxProvider,
+  AllAccountsCtxProvider,
+  AllMembersCtxProvider,
+].reduceRight((Accumulator, Parent) => {
+  const Provider: FC<PropsWithChildren> = ({ children }) => (
+    <Parent>
+      <Accumulator>{children}</Accumulator>
+    </Parent>
+  );
+  return Provider;
+});
+
+export default AllContextProviders;
+```
+
+Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx), [the file that renders Next.js pages](https://nextjs.org/docs/advanced-features/custom-app).
+
+```jsx
+        <AllContextProviders>
+          <Navbar />
+          <div className="next-page-container">
+            <Component {...pageProps} />
+          </div>
+        </AllContextProviders>
+```
+
+Now any component can access a context with the following syntax:
+
+```typescript
+const { faculties } = useContext(FacultiesCtx);
+```
+
+# Pages
+
+[Next.js Pages](https://nextjs.org/docs/basic-features/pages) are how Next.js handles routing.
+
+Routes are generated based on the *file names* within [`src/pages`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages). For example, `pages/register.tsx` generates a route at `<domain root>/register`. 
+
+The file name `index` will resolve to the path of the parent directory. For example, `pages/members/index.tsx` generates a route at `<domain root>/members`
+
+You can also include parameters in routes with square brackets. For example `pages/members/[id]/public` will generate a route that accepts any string in place of `[id]`, such as `<domain root>/members/123/public`.
+
+Each of these files should have a React component as their default export. When a user travels to one of these routes, that component gets rendered.
+
+Its best not to have too much logic in these files, and just use this directory to render a single component from `src/components`. Routing paths can be subject to change, and you don't want to be moving around a lot of code when that happens.
+
+For example, here's the file for a member's public profile:
+
+[`src/pages/members/[id]/public.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/members/%5Bid%5D/public.tsx)
+
+```jsx
+import { useRouter } from "next/router";
+import type { NextPage } from "next/types";
+import PublicMemberProfile from "../../../components/members/member-public-profile";
+
+const PublicMemberPage: NextPage = () => {
+  const router = useRouter();
+  const { id } = router.query;
+  if (!(typeof id === "string")) return null;
+  return <PublicMemberProfile id={parseInt(id)} />;
+};
+
+export default PublicMemberPage;
+```
+
+All we're doing is parsing the route parameter and rendering another component, passing the id through.
+
+To avoid hardcoded strings during navigation, routes for every page are stored in [`src/routing/page-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/routing/page-routes.ts).
+
+Navigation can be performed using the [`Next.js Router`](https://nextjs.org/docs/api-reference/next/router)
+
+```typescript
+router.push(PageRoutes.accountProfile(id));
+```
+
+# Auth Guards
+
+Although the backend is protected against unauthorized requests, we'd prefer if unauthorized requests didn't happen at all.
+
+If a user tries to navigate to a route that is not meant for them to see, we should not load the page, and instead redirect the user or display a message.
+
+This application handles that case with a `PageAuthGuard` component.
+
+There are 4 types of authorizations defined:
+
+[`src/components/auth-guard/authorizations.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/auth-guard/authorizations.ts)
+```typescript
+enum Authorizations {
+  admin = "admin", // admins only
+  registered = "registered", // any registered account
+  matchAccountId = "match account id", // must have matching account id to a route
+  matchMemberId = "match member id", // must have matching member id to a route
+}
+```
+
+The component just takes what authorizations are required, and decides whether or not to render its children based on the current active user. If the user is not authorized it will display a message.
+
+[`src/components/auth-guard/page-auth-guard.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/auth-guard/page-auth-guard.tsx)
+```jsx
+type Props = {
+  auths: Authorizations[];
+  id?: number;
+  loadingIcon?: ReactElement;
+};
+
+const PageAuthGuard: FC<PropsWithChildren<Props>> = ({ auths, id, loadingIcon, children }) => {
+  const { localAccount, loading } = useContext(ActiveAccountCtx);
+  const { en } = useContext(LanguageCtx);
+
+  if (loading) return loadingIcon || <CenteredSpinner />;
+
+  const notAuthorized = (
+    <h1 style={{ textAlign: "center" }}>
+      {en
+        ? "You are not authorized to view this page."
+        : "Vous n'êtes pas autorisé à afficher cette page."}
+    </h1>
+  );
+
+  const c = <>{children}</>;
+
+  if (!localAccount) return notAuthorized;
+  if (auths.includes(Authorizations.registered)) return c;
+  if (auths.includes(Authorizations.admin) && localAccount.is_admin) return c;
+  if (auths.includes(Authorizations.matchAccountId) && localAccount.id === id) return c;
+  if (!localAccount.member) return notAuthorized;
+  if (auths.includes(Authorizations.matchMemberId) && localAccount.member.id === id) return c;
+  return notAuthorized;
+};
+```
+
+Here's an example of using it to stop an unauthorized user from attempting to load the accounts interface:
+
+[`src/pages/accounts/index.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/accounts/index.tsx)
+```jsx
+const AccountsPage: NextPage = () => {
+  return (
+    <PageAuthGuard auths={[Authorizations.admin]} loadingIcon={<Table loading></Table>}>
+      <AllAccounts />
+    </PageAuthGuard>
+  );
+};
+```
+
+# Components
+
+[React Components](https://reactjs.org/docs/components-and-props.html) are what make up the user interface. All of the components in this application are Function Components, as opposed to Class Components.
+
+These UI components are located in [`src/components`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components).
+
+Here is a list of each component and it's description:
+
+## [components/](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/)
+|Name|File|Description|
+|---|---|---|
+|Greeting|greeting.tsx|Displays a greeting message depending on the type of user signed in|
+|RegisterAccount|register-account.tsx|Form for an admin to register a new account|
+
+## [components/accounts](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/accounts)
+|Name|File|Description|
+|---|---|---|
+|AccountProfile|account-profile.tsx|Allows admins to view and edit an account|
+|AllAccounts|all-accounts.tsx|Table of all accounts|
+|DeleteAccountButton|delete-account-button|Allows deleting an account with a confirmation prompt|
+|DeleteMemberButton|delete-member-button.tsx|Allows deleting member information attached to an account with a confirmation prompt|
+|GrantAdminButton|grant-admin-button.tsx|Allows granting admin status to an account with a confirmation prompt|
+|RegisterMemberButton|register-member-button.tsx|Allows registering an account as a member with a confirmation prompt|
+|RemoveAdminButton|remove-admin-button.tsx|Allows removing admin status from an account with a confirmation prompt|
+|UpdateEmailButton|update-email-button.tsx|Allows opening a modal to edit an account's login email|
+|UpdateNameButton|update-name-button.tsx|Allows opening a modal to edit an account's first and last name|
+
+## [components/filters](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/filters)
+These are [Custom Ant Design Form Controls](https://ant.design/components/form/#components-form-demo-customized-form-controls)
+|Name|File|Description|
+|---|---|---|
+|FacultyFilter|faculty-filter.tsx|Allows selecting a set of faculty ids via a dropdown select|
+|KeywordFilter|keyword-filter.tsx|Allows selecting a set of keyword ids via a dropdown select|
+|MemberNameFilter|member-name-filter.tsx|Allows selecting a set of member ids via a dropdown select|
+|MemberTypeFilter|member-type-filter.tsx|Allows selecting a set of member type ids via a dropdown select|
+
+## [components/keywords](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/keywords)
+|Name|File|Description|
+|---|---|---|
+|EditKeywordModal|edit-keyword-modal.tsx|Allows editing an existing keyword|
+|KeywordPreview|keyword-preview.tsx|Shows a preview of a keyword's tags|
+|KeywordSelector|keyword-selector.tsx|Allows selecting a single keyword via a dropdown select|
+|KeywordTag|keyword-tag.tsx|Creates a colorful tag given a keyword|
+|NewKeywordModal|new-keyword-modal.tsx|Allows creating a new keyword|
+
+## [components/link](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/link)
+|Name|File|Description|
+|---|---|---|
+|FacultyLink|faculty-link.tsx|Given a faculty, creates a clickable link to the members table with this faculty as a filter|
+|MemberTypeLink|member-type-link.tsx|Given a member type, creates a clickable link to the members table with this type as a filter|
+|SafeLink|safe-link.tsx|A link that conditionally navigates, provided the user does not have unsaved changes. Otherwise opens the save changes prompt|
+
+## [components/loading](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/loading)
+|Name|File|Description|
+|---|---|---|
+|CardSkeleton|card-skeleton.tsx|Skeleton animation of a card used during loading|
+|CenteredSpinner|centered-spinner.tsx|An Ant Design Spinner styled to be centered on its parent|
+
+## [components/members](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/members)
+|Name|File|Description|
+|---|---|---|
+|AllMembers|all-members.tsx|The table of all members, includes filter components|
+|MemberInsightDescription|member-insight-description.tsx|Displays a member's insight information|
+|MemberInsightForm|member-insight-form.tsx|A form for editing a member's insight information|
+|PrivateMemberDescription|member-private-description.tsx|Displays a member's private information|
+|PrivateMemberForm|member-private-form.tsx|A form for editing a member's private information|
+|PrivateMemberProfile|member-private-profile.tsx|Top level component for viewing a member's profile, includes tabs and editing|
+|PublicMemberDescription|member-public-description.tsx|Displays a member's public information|
+|PublicMemberForm|member-public-form.tsx|A form for editing a member's public information|
+|PublicMemberProfile|member-public-profile.tsx|Top level component for viewing a member's profile, only includes public description|
+|MyProfileRegister|my-profile-register.tsx|A prompt for when a registered account navigates to My Profile but they are not registered in the members table, allows them to create an entry for themselves|
+|MyProfile|my-profile.tsx|Same as Private Member Profile, but references the active account|
+
+## [components/navbar](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/navbar)
+|Name|File|Description|
+|---|---|---|
+|Navbar|_navbar.tsx|Top level component, containing all other navbar components|
+|AvatarMenu|avatar-menu.tsx|Displays a signed in user's initials, includes a dropdown for displaying some account info and logging out|
+|HomeLogo|home-logo.tsx|The application logo and navigation to home|
+|LanguageButton|language-button.tsx|The button to switch the preferred language between english and french|
+|LoginButton|login-button.tsx|The button to initial authentication|
+|LogoutButton|logout-button.tsx|The button to logout|
+|NavMenu|nav-menu.tsx|The menu containing links to application routes|
+
+# Styles
+
+This application using [SCSS](https://sass-lang.com/documentation/syntax) which is a superset of CSS, so all vanilla CSS is still valid.
+
+All SCSS files are located in [`src/styles`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/styles).
+
+Only [`src/styles/_globals.scss`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/styles/_globals.scss) is imported into the application (in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx). So when creating a new stylesheet just import it into `_globals.scss`.
+
+If just doing a small amount of styling somewhere specific, you can always use [React inline styling](https://reactjs.org/docs/dom-elements.html#style) instead.
+
+
+
