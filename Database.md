@@ -12,11 +12,26 @@ The schema for **Partners**
 
 The schema for **Products**
 
-[[images/product.png|SQL Schema 2]]
+[[images/product.png|SQL Schema 3]]
+
+The schema for **Grants**
+
+[[images/grant.png|SQL Schema 4]]
+
+The schema for **Events**
+
+[[images/event.png|SQL Schema 5]]
+
+The schema for **Supervisions**
+
+[[images/supervision.png|SQL Schema 6]]
 
 The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
 
 For creating these diagrams, [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier. Drawing the diagram is very helpful when designing relationships.
+
+Note that a the schema can be also generated using SMSS by adding the desired table:
+[[images/smss-schema.png|SQL Schema 7]]
 
 # Azure SQL Server
 
