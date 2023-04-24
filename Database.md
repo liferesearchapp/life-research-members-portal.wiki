@@ -31,6 +31,7 @@ The database also contains a table named `legacy` which was used as a staging ar
 For creating these diagrams, [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier. Drawing the diagram is very helpful when designing relationships.
 
 Note that **Database Diagrams** can be also generated using **Microsoft SQL Server Management Studio** by adding the desired relations:
+
 [[images/smss-schema.png|SQL Schema 7]]
 
 # Azure SQL Server
