@@ -1,12 +1,12 @@
 # Overview
 
-This document relates to the files in the [`prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/prisma) directory, as well as functions within [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api)
+This document relates to the files in the [`prisma`](https://github.com/liferesearchapp/life-research-members-portal/tree/main/prisma) directory, as well as functions within [`src/pages/api`](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/pages/api)
 
 [Prisma](https://www.prisma.io/) is an Object Relational Mapper (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides an interface to make type-safe database queries using TypeScript.
 
 # Generating a Schema
 
-The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma).
+The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/schema.prisma).
 
 In this file we provide the database connection string by reading from an environment variable:
 
@@ -24,6 +24,7 @@ In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal
 When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
 
 Example `.env` file:
+
 ```.env
 DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
 ```
@@ -32,15 +33,15 @@ With the environment variable set, Prisma will be able to perform queries on the
 
 # Updating the Schema
 
-To read the database schema run 
+To read the database schema run
 
-`npx prisma db pull` 
+`npx prisma db pull`
 
-The schema will be generated or updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
+The schema will be generated or updated within [`prisma/schema.prisma`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/schema.prisma)
 
-Then run 
+Then run
 
-`npx prisma generate` 
+`npx prisma generate`
 
 to generate a Prisma Client module (it is generated as a node module within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema.
 
@@ -48,14 +49,14 @@ Example of the `account` type generated from the database schema:
 
 ```typescript
 export type account = {
-  id: number
-  login_email: string
-  microsoft_id: string | null
-  first_name: string
-  last_name: string
-  is_admin: boolean
-  last_login: Date | null
-}
+  id: number;
+  login_email: string;
+  microsoft_id: string | null;
+  first_name: string;
+  last_name: string;
+  is_admin: boolean;
+  last_login: Date | null;
+};
 ```
 
 # Making Queries
@@ -64,7 +65,8 @@ See docs on [Prisma's Query Language](https://www.prisma.io/docs/concepts/compon
 
 Prisma provides an interface for making type-safe database queries from our backend Node.js server. We just need to instantiate and export the client:
 
-[`prisma/prisma-client.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/prisma-client.ts)
+[`prisma/prisma-client.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/prisma-client.ts)
+
 ```typescript
 const db = new PrismaClient();
 export default db;
@@ -72,7 +74,8 @@ export default db;
 
 Example of registering an account using Prisma:
 
-[`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
+[`src/pages/api/register-account.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
+
 ```typescript
 type RegisterAccountParams = {
   login_email: string;
@@ -80,7 +83,7 @@ type RegisterAccountParams = {
   last_name: string;
   is_admin?: boolean;
   is_member?: boolean;
-}
+};
 
 function registerAccount(params: RegisterAccountParams) {
   return db.account.create({
@@ -89,23 +92,26 @@ function registerAccount(params: RegisterAccountParams) {
       is_admin: params.is_admin,
       first_name: params.first_name,
       last_name: params.last_name,
-      member: params.is_member ? { create: { date_joined: new Date() } } : undefined,
+      member: params.is_member
+        ? { create: { date_joined: new Date() } }
+        : undefined,
     },
   });
 }
 ```
 
-This function creates an entry in the `account` table and returns the new entry. 
+This function creates an entry in the `account` table and returns the new entry.
 
 Notice how we can also create an entry in the `member` table. Prisma knows `member` has a foreign key pointing to an `account` id so it allows this operation, populating the foreign key with the new id that was just created.
 
-# Typing the Return Value 
+# Typing the Return Value
 
 We can create complex return types by picking what properties to return using the `select` and `include` properties. We can even include properties from connected tables. Prisma will automatically generate nested JavaScript objects to represent the relationships.
 
 For example:
 
-[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+[`src/pages/api/account/[id].ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+
 ```typescript
 function getAccountById(id: number) {
   return db.account.findUnique({
@@ -115,7 +121,7 @@ function getAccountById(id: number) {
 }
 ```
 
-`includeAllAccountInfo` is an object listing all the properties and relationships we want to include. See [`prisma/helpers.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts) for its definition. These helper objects are explained later in this document.
+`includeAllAccountInfo` is an object listing all the properties and relationships we want to include. See [`prisma/helpers.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/helpers.ts) for its definition. These helper objects are explained later in this document.
 
 Here is what the returned object looks like:
 
@@ -187,11 +193,12 @@ Here is what the returned object looks like:
   }
 ```
 
-But now the issue is: we will be using this object in the frontend, we want the object's type defined somewhere. 
+But now the issue is: we will be using this object in the frontend, we want the object's type defined somewhere.
 
 Prisma & Typescript are able to calculate the return type based on the database schema and the input parameters. You can see this via Intellisense by hovering over the function in an IDE like VS Code.
 
 We see something like:
+
 ```typescript
 (account & {
     member: (member & {
@@ -218,7 +225,8 @@ We see something like:
 
 That's the type we want, but we definitely don't want to write the whole thing out and have to refactor it when something changes. We can use [Typescript Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to extract the return type from the function.
 
-[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+[`src/pages/api/account/[id].ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+
 ```typescript
 export type AccountDBRes = Awaited<ReturnType<typeof getAccountById>>;
 ```
@@ -230,14 +238,19 @@ We export the type so the frontend can import it.
 There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object 👎. Then the data is stringified to be sent to the frontend via an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
 
 So we have a mismatch between the type we get from Prisma and the type the frontend gets. There are 2 options to handle this:
+
 1. Convert every date string to a `Date` object when received in the frontend.
 2. Modify the return type to change all `Date` types to `string`.
 
 Option 2 was used to solve this, since most dates will just be output to HTML as strings anyway. The property types can be overwritten by using the `Omit` utility type and an intersection `&`. `NonNullable` is also necessary as this does not apply when the return value is `null`.
 
-[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+[`src/pages/api/account/[id].ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+
 ```typescript
-export type AccountRes = Omit<NonNullable<AccountDBRes>, "member" | "last_login"> & {
+export type AccountRes = Omit<
+  NonNullable<AccountDBRes>,
+  "member" | "last_login"
+> & {
   member: PrivateMemberRes | null; // Here we're reusing the return type of another endpoint where we performed the same steps
   last_login: string | null;
 };
@@ -249,7 +262,7 @@ Now the frontend can safely use this object type. Intellisense will provide auto
 
 # Helper Objects
 
-This section describes the purpose of [`prisma/helpers.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts)
+This section describes the purpose of [`prisma/helpers.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/helpers.ts)
 
 There are many cases where we want Prisma to include many properties and relationships. If we write all of these out in every API endpoint, then refactoring in the event of a database schema change will take a long time. This is solved by creating helper objects which list common properties and relationships we want to select or include.
 
@@ -305,11 +318,12 @@ export const selectPublicMemberInfo = {
   has_keyword: { select: { keyword: true } },
 } as const;
 ```
+
 ```typescript
 function getPublicMemberInfo(id: number) {
   return db.member.findUnique({
     where: { id },
-    select: selectPublicMemberInfo 
+    select: selectPublicMemberInfo,
   });
 }
 ```
@@ -324,7 +338,7 @@ function getPublicMemberInfo(id: number) {
     where: { id },
     select: {
       id: true,
-      foo: "bar", // Error: 
+      foo: "bar", // Error:
     },
   });
 }
@@ -335,24 +349,26 @@ function getPublicMemberInfo(id: number) {
 
 This is an important catch since **excess properties result in Prisma runtime errors**. It's common that a property name will be deleted or have its name change, we want to be able to locate all areas that need to be refactored at compile time.
 
-But excess property checking is only done when the object is first instantiated. 
+But excess property checking is only done when the object is first instantiated.
 
-We can achieve the type check by typing the object on instantiation: 
+We can achieve the type check by typing the object on instantiation:
+
 ```typescript
 const selectPublicMemberInfo: Prisma.memberSelect = {
   id: true,
-  foo: 'bar', // Compile error 😃 
+  foo: "bar", // Compile error 😃
 } as const;
 ```
 
 But this actually breaks the return type of the query:
+
 ```typescript
 const selectPublicMemberInfo: Prisma.memberSelect = {
   id: true,
   account: { select: { first_name: true, last_name: true } },
 } as const;
 
-// Return type is {} | null 😡 
+// Return type is {} | null 😡
 function getPublicMemberInfo(id: number) {
   return db.member.findUnique({
     where: { id },
@@ -361,19 +377,20 @@ function getPublicMemberInfo(id: number) {
 }
 ```
 
-This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript *infer* the type when we create the object. But excess properties in this object will not be caught and will cause a runtime error.
+This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript _infer_ the type when we create the object. But excess properties in this object will not be caught and will cause a runtime error.
 
 ```typescript
 export const selectPublicMemberInfo = {
   id: true,
-  foo: 'bar', // 😡 No compile error
+  foo: "bar", // 😡 No compile error
 } as const;
 ```
+
 ```typescript
 function getPublicMemberInfo(id: number) {
   return db.member.findUnique({
     where: { id },
-    select: selectPublicMemberInfo // 💥 Runtime error
+    select: selectPublicMemberInfo, // 💥 Runtime error
   });
 }
 ```
@@ -381,7 +398,10 @@ function getPublicMemberInfo(id: number) {
 To avoid this, we create an extra check for TypeScript to perform. This utility type was modified from [this stackoverflow answer](https://stackoverflow.com/a/54775885/12914833)
 
 ```typescript
-type CheckKeysAreValid<T, ValidProps> = Exclude<keyof T, keyof ValidProps> extends never
+type CheckKeysAreValid<T, ValidProps> = Exclude<
+  keyof T,
+  keyof ValidProps
+> extends never
   ? T
   : "Invalid keys" | Exclude<keyof T, keyof ValidProps>;
 ```
@@ -396,7 +416,7 @@ The trick is to make a second variable, which we type as `CheckKeysAreValid<type
 
 Then we attempt to assign `helperObject` to it.
 
-If there are no excess properties, the two variables will have the same type, so no error. That type will also be the *inferred* type of the object, so our return types will still resolve properly.
+If there are no excess properties, the two variables will have the same type, so no error. That type will also be the _inferred_ type of the object, so our return types will still resolve properly.
 
 If there are excess properties, we will be attempting to assign an object to a string union, so we get an error, as shown below.
 
@@ -406,7 +426,8 @@ const _selectPublicMemberInfo = {
   foo: "bar",
 } as const;
 
-export const selectPublicMemberInfo: CheckKeysAreValid< // const selectPublicMemberInfo: "foo" | "Invalid keys"
+export const selectPublicMemberInfo: CheckKeysAreValid<
+  // const selectPublicMemberInfo: "foo" | "Invalid keys"
   typeof _selectPublicMemberInfo,
   Prisma.memberSelect
 > = _selectPublicMemberInfo;
@@ -414,4 +435,4 @@ export const selectPublicMemberInfo: CheckKeysAreValid< // const selectPublicMem
 // Error: Type '{ readonly id: true; readonly foo: "bar"; }' is not assignable to type '"foo" | "Invalid keys"'.
 ```
 
-In this way we get excess property checking and still maintain the return type of our query 🎉 🎉 
+In this way we get excess property checking and still maintain the return type of our query 🎉 🎉
