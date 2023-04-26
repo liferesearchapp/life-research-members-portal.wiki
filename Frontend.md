@@ -377,7 +377,7 @@ Here is a list of each component and it's description:
 | --------------- | -------------------- | ------------------------------------------------------------------- |
 | Welcome         | welcome.tsx          | Displays a greeting message depending on the type of user signed in |
 | RegisterAccount | register-account.tsx | Form for an admin to register a new account                         |
-| Footer          | footer.tsx           | displays a footer with a copyright notice and a link to the privacy policy |
+| Footer          | footer.tsx           | Displays a footer with a copyright notice and a link to the privacy policy |
 
 ## [components/accounts](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/accounts)
 
@@ -402,6 +402,19 @@ These are [Custom Ant Design Form Controls](https://ant.design/components/form/#
 |KeywordFilter|keyword-filter.tsx|Allows selecting a set of keyword ids via a dropdown select|
 |MemberNameFilter|member-name-filter.tsx|Allows selecting a set of member ids via a dropdown select|
 |MemberTypeFilter|member-type-filter.tsx|Allows selecting a set of member type ids via a dropdown select|
+
+
+## [components/getters](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/getters)
+
+These are helpers functions that return a list of member names 
+|Name|File|Description|
+|---|---|---|
+|getInvestigatorMember|grant-investigator-member-getter.tsx|returns a list of names of grant investigators|
+|getMemberInvolved|grant-member-involved-getter.tsx|returns a list of names of members involved in a grant |
+|getMemberOrg|member-partner-getter.tsx|returns a list of names involved in a partnership |
+|getMemberProduct|member-product-author-getter.tsx|returns a list of products authored by members|
+|getMemberSupervision|member-supervision-getter.tsx| returns a list of names of principal supervisors |
+|getMemberAuthor|product-member-author-getter.tsx|returns a list of names of members who are authors of a product|
 
 ## [components/keywords](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/keywords)
 
