@@ -375,8 +375,9 @@ Here is a list of each component and it's description:
 
 | Name            | File                 | Description                                                         |
 | --------------- | -------------------- | ------------------------------------------------------------------- |
-| Greeting        | greeting.tsx         | Displays a greeting message depending on the type of user signed in |
+| Welcome         | welcome.tsx          | Displays a greeting message depending on the type of user signed in |
 | RegisterAccount | register-account.tsx | Form for an admin to register a new account                         |
+| Footer          | footer.tsx           | displays a footer with a copyright notice and a link to the privacy policy |
 
 ## [components/accounts](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/accounts)
 
