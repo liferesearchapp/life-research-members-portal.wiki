@@ -409,12 +409,29 @@ These are [Custom Ant Design Form Controls](https://ant.design/components/form/#
 These are helpers functions that return a list of member names 
 |Name|File|Description|
 |---|---|---|
-|getInvestigatorMember|grant-investigator-member-getter.tsx|returns a list of names of grant investigators|
-|getMemberInvolved|grant-member-involved-getter.tsx|returns a list of names of members involved in a grant |
-|getMemberOrg|member-partner-getter.tsx|returns a list of names involved in a partnership |
-|getMemberProduct|member-product-author-getter.tsx|returns a list of products authored by members|
-|getMemberSupervision|member-supervision-getter.tsx| returns a list of names of principal supervisors |
-|getMemberAuthor|product-member-author-getter.tsx|returns a list of names of members who are authors of a product|
+|getInvestigatorMember|grant-investigator-member-getter.tsx|Returns a list of names of grant investigators|
+|getMemberInvolved|grant-member-involved-getter.tsx|Returns a list of names of members involved in a grant |
+|getMemberOrg|member-partner-getter.tsx|Returns a list of names involved in a partnership |
+|getMemberProduct|member-product-author-getter.tsx|Returns a list of products authored by members|
+|getMemberSupervision|member-supervision-getter.tsx| Returns a list of names of principal supervisors |
+|getMemberAuthor|product-member-author-getter.tsx|Returns a list of names of members who are authors of a product|
+
+
+## [components/grants](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/grants)
+
+
+|Name|File|Description|
+|---|---|---|
+|AllGrants|all-grants.tsx|displays a table of grants, with filters to filter the grants based on name, status and source|
+|DeleteGrantButton|delete-grant-button.tsx| A button that opens a modal to delete a grant|
+|PrivateGrantProfile|grant-private-profile.tsx|A detailed view of a private grant's profile|
+|PublicGrantDescription|grant-public-description.tsx|Displays the public information of a grant in a table format|
+|PublicGrantForm|grant-public-form.tsx|Displays a form for updating public information of a grant.|
+|PublicGrantProfile|grant-public-profile.tsx|Displays the public grant profile information for a specific grant id.|
+|RegisterGrant|grant-register.tsx|Provides a form for registering a grant|
+|GrantSelector|grant-selector.tsx| Allows a user to search for grants and select one or more of them|
+|GrantTag|grant-tag.tsx|Presentational component that displays a grant in a tag format|
+
 
 ## [components/keywords](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/keywords)
 
