@@ -443,6 +443,16 @@ These are helpers functions that return a list of member names
 | KeywordTag       | keyword-tag.tsx        | Creates a colorful tag given a keyword                  |
 | NewKeywordModal  | new-keyword-modal.tsx  | Allows creating a new keyword                           |
 
+
+## [components/layout](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/layout)
+
+|Name|File|Description|
+|---|---|---|
+|Layout|layout.tsx|A simple layout component that contains the main content of the page and a footer|
+
+
+
+
 ## [components/link](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/link)
 
 | Name           | File                 | Description                                                                                                                   |
@@ -485,6 +495,24 @@ These are helpers functions that return a list of member names
 | LoginButton    | login-button.tsx    | The button to initial authentication                                                                       |
 | LogoutButton   | logout-button.tsx   | The button to logout                                                                                       |
 | NavMenu        | nav-menu.tsx        | The menu containing links to application routes                                                            |
+
+
+
+## [components/partners](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/partners)
+
+|Name|File|Description|
+|---|---|---|
+|AllPartners|all-partners.tsx|Displays a table of partners (organizations), with filters to filter the partners based on name, type and scope|
+|DeletePartnerButton|delete-partner-button.tsx| Allows an admin user to delete a partner from the system.|
+|PrivatePartnerProfile|partner-private-profile.tsx| A card which displays private information of a partner|
+|PublicPartnerDescription|partner-public-description.tsx| Displays the public information of a partner, including organization type, organization scope, and description.|
+|PublicPartnerForm|partner-public-form.tsx|Allows editing of public information of a Partner, such as name, type, scope, and description.|
+|PublicPartnerProfile|partner-public-profile.tsx|Displays the public information of an organization/partner |
+|OrganizationSelector|partner-selector.tsx| A form element that allows a user to search for partners/organizations and select one or more of them. |
+|OrganizationTag|partner-tag.tsx|A presentational component that displays a partner in a tag format.|
+|RegisterPartner|register-partner-member.tsx| A form that allows a user to register  his partner|
+|RegisterPartner|register-partner.tsx| A form that allows an admin user to register a partner|
+
 
 # Styles
 
