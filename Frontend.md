@@ -531,6 +531,19 @@ These are helpers functions that return a list of member names
 |PublicProductProfile|product-public-profile.tsx|This component displays the public profile of a product|
 |RegisterProduct|product-register.tsx|This component is used to register a new product in the system.|
 
+
+## [components/supervisions](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/supervisions)
+
+|Name|File|Description|
+|---|---|---|
+|AllSupervisions|all-supervisions.tsx|This is a component that displays a table of supervisions , with filters to filter the supervisions based on supervision trainee name, faculty and level|
+|DeleteSupervisionButton|delete-supervision-button.tsx|This component is a button that opens a modal to delete a supervision.|
+|RegisterSupervision|supervision-member-register.tsx|This component is used to register a supervision trainee.|
+|PrivateSupervisionProfile|supervision-private-profile.tsx|A component that displays a private supervision profile.|
+|PublicSupervisionDescription|supervision-public-description.tsx| This component displays the public information of a supervision in a description list format|
+|PublicSupervisionForm|supervision-public-form.tsx|This is a form component that allows the user to edit public information of a supervision.|
+|PublicSupervisionProfile|supervision-public-profile.tsx|This component displays the public profile of a supervision.|
+|RegisterSupervision|supervision-register.tsx|This component is a form component to register a new supervision|
 # Styles
 
 This application using [SCSS](https://sass-lang.com/documentation/syntax) which is a superset of CSS, so all vanilla CSS is still valid.
