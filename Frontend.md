@@ -530,6 +530,8 @@ These are helpers functions that return a list of member names
 |PublicProductForm|product-public-form.tsx|This component is a form used to edit the public information of a product.|
 |PublicProductProfile|product-public-profile.tsx|This component displays the public profile of a product|
 |RegisterProduct|product-register.tsx|This component is used to register a new product in the system.|
+|ProductSelector|product-selector.tsx|This component is a form element that allows a user to search for products and select one or more of them.|
+|ProductTag|product-tag.tsx|This component is a presentational component that displays a product in a tag format.|
 
 
 ## [components/supervisions](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/supervisions)
