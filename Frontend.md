@@ -518,12 +518,9 @@ These are helpers functions that return a list of member names
 
 |Name|File|Description|
 |---|---|---|
-|AllProducts|all-products.tsx|This is a component that displays a table of products , with filters to filter the products based on their title, types, authors.
-|
-|isAuthorMatch|author-match.tsx|this is a function that checks if the given author name matches the given first name and last name.
-|
-|DeleteProductButton|delete-product-button.tsx|This component is a button that opens a modal to delete a product.
-|
+|AllProducts|all-products.tsx|This is a component that displays a table of products , with filters to filter the products based on their title, types, authors.|
+|isAuthorMatch|author-match.tsx|this is a function that checks if the given author name matches the given first name and last name.|
+|DeleteProductButton|delete-product-button.tsx|This component is a button that opens a modal to delete a product.|
 |ProductAdminDescription|product-admin-description.tsx|This is a functional component that displays the private information of a product.|
 |ProductAdminForm|product-admin-form.tsx|This component is a form that allows to update the admin information of a product.|
 |PrivateProductDescription|product-private-description.tsx|  This component displays private information about a product.|
