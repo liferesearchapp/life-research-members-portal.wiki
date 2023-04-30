@@ -78,7 +78,7 @@ export default async function handler(
 }
 ```
 
-# API Reference
+# Member API Reference Examples
 
 Here is a table of all API routes, their function, the expected contents of the request body, whether or not the access token needs to be passed in an authorization header, and what users are authorized to call the endpoint:
 
