@@ -514,6 +514,16 @@ These are helpers functions that return a list of member names
 |RegisterPartner|register-partner.tsx| A form that allows an admin user to register a partner|
 
 
+## [components/products](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/products)
+
+|Name|File|Description|
+|---|---|---|
+||||
+||||
+||||
+||||
+||||
+
 # Styles
 
 This application using [SCSS](https://sass-lang.com/documentation/syntax) which is a superset of CSS, so all vanilla CSS is still valid.
