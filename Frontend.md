@@ -393,6 +393,25 @@ Here is a list of each component and it's description:
 | UpdateEmailButton    | update-email-button.tsx    | Allows opening a modal to edit an account's login email                              |
 | UpdateNameButton     | update-name-button.tsx     | Allows opening a modal to edit an account's first and last name                      |
 
+
+
+## [components/events](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/events)
+
+
+|Name|File|Description|
+|---|---|---|
+|AllEvents|all-events.tsx|This is a component that displays a table of events, with filters to filter the events based on name, type, start date and end date.|
+|DeleteEventButton|delete-event-button.tsx|This is a modal button component that, when clicked, opens a modal to confirm the deletion of an event.|
+|PrivateEventProfile|event-private-profile.tsx|This component displays the profile of an event, with the possibility to view or edit it|
+|PublicEventDescription|event-public-description.tsx|Displays information about a public event|
+|PublicEventForm|event-public-form.tsx|This component allows the user to update the public information of an event and manage the related topics, members, partners, products, grants, and events|
+|EventPublicProfile|event-public-profile.tsx|This is a component that displays the public profile of an event.|
+|RegisterEvent|event-register.tsx|This component allows users to register a new event by providing the event's name in English and French, date range, event type, and a note.|
+|EventSelector|event-selector.tsx|This component is a form element that allows a user to search for existing events and select one or more of them.|
+|EventTag|event-tag.tsx|This component is a presentational component that displays an event in a tag format.|
+
+
+
 ## [components/filters](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/filters)
 
 These are [Custom Ant Design Form Controls](https://ant.design/components/form/#components-form-demo-customized-form-controls)
