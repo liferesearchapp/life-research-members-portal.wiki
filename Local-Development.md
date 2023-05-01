@@ -77,3 +77,35 @@ Some of these steps may not be necessary depending on the feature, and many step
 5. Add React components to the new page
 
 Try to break it 🔨
+
+#Creating and Integrating a New Page
+
+
+This will guide you through creating a new page and integrating it into the Portal. We will cover the following steps:
+
+1. Create a new page and its components
+2. Add the page to the navigation menu
+3. Create and organize components for the new module
+4. Add context providers and API routes
+
+
+## 1. Create a new page and its components
+
+To create a new page, follow these steps:
+
+* Under src/pages, create a folder with the name of the desired page and add an index.tsx file.
+
+Example: For a grants page, create pages/grants/index.tsx that exports a React component:
+
+`
+const GrantsPage: NextPage = () => {
+  return <AllGrants />;
+};
+
+export default GrantsPage;
+`
+
+* Later on in that same folder, create a register.tsx file to add new items to the database, and an [id] folder to access either private or public profile of that same module.
+
+* API functions are defined in src/pages/api and handle HTTP requests and execute queries on the database. More details can be found in the [backend documentation](https://github.com/liferesearchapp/life-research-members-portal/wiki/Backend).
+
