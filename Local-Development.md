@@ -173,3 +173,15 @@ Once you have completed the steps above, it's essential to test the new page and
 * Verify that the components are rendering correctly and that the filters, forms, and other functionality are working as intended.
 * Test the new page and components with different user roles (public, registered user, admin) to ensure proper access control and functionality.
 
+
+## Debugging with Chrome 
+
+Chrome Developer Tools (also known as Chrome DevTools) is a powerful way to identify and fix issues in your web applications. Here's how you can debug using the Chrome console:
+
+
+* **Open Chrome DevTools**: Right-click on your web page and select "Inspect" or use the keyboard shortcut `Ctrl + Shift + I` (Windows/Linux) or `Cmd + Option + I` (Mac).
+* **Navigate to the Console tab**: In the DevTools window, click on the "Console" tab to access the console. Here, you can see logged messages, errors, and warnings.
+* **Use console.log()**: In your code, add `console.log()` statements to print out the values of variables, objects, or any other information that will help you understand the state of your application at various points.
+* **Debug JavaScript**: Navigate to the "Sources" tab in DevTools to debug your JavaScript code. You can set breakpoints, step through code execution, and inspect variables and their values. To set a breakpoint, click on the line number in the source code where you want to pause execution. You can also use the `debugger`; statement in your code to create a breakpoint programmatically.
+* **Monitor network activity**: Use the "Network" tab in DevTools to inspect network requests and responses. This can help you identify issues related to API calls, loading of resources, or other network-related issues.
+
