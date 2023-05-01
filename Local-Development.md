@@ -101,7 +101,8 @@ Example: For a grants page, create pages/grants/index.tsx that exports a React c
   return <AllGrants />;
 };
 
-export default GrantsPage;```
+export default GrantsPage;
+```
 
 - Later on in that same folder, create a register.tsx file to add new items to the database, and an [id] folder to access either private or public profile of that same module.
 
