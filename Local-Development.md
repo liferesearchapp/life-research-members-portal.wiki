@@ -150,4 +150,16 @@ Filters are implemented in `components/filters`. Filters are components that pro
 * GrantStatusFilter from "../filters/grant-status-filter";
 * GrantSourceFilter from "../filters/grant-source-filter";
 
-duplicate existing styles, and add the new styles in `_globals.scss`.
+Duplicate existing styles, and add the new styles in `_globals.scss`.
+
+
+## Add context providers and API routes
+To add the corresponding context provider, navigate to `services/context/`. Context providers are used to store the list of the corresponding items and manage the state for loading, refreshing, and updating this information.
+
+* Example: `{ AllGrantsCtx }` from "../../services/context/all-grants-ctx"; (it uses `GrantPublicInfo` and `apiRoutes`)'
+
+Note that `GrantPublicInfo` is added to `/services/_types`, a service that imports all the required types from the API routes and uses `NonNullable` to remove nullability from the imported types.
+
+`apiRoutes` are located in `routing/api-routes.ts`. This file defines a constant object `ApiRoutes` containing the URLs of all the API endpoints in the application. The URLs are stored as properties of the object. For example, `ApiRoutes.allGrants` is the URL for retrieving all grants.
+
+With these steps, you should be able to create and integrate a new page into the Portal successfully. Remember to follow best practices for React and Next.js development and to organize your components and files in a modular manner.
