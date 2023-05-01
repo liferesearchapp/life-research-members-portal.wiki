@@ -130,3 +130,24 @@ const PageRoutes = {
 } as const;
 
 ```
+
+## Create and organize components for the new module
+
+Create a folder in src/components for all the components that will be used for the new module. For example, see [components/grants](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/grants). Components are organized as shown in the table below:
+
+|Name|File|Description|
+|---|---|---|
+|AllGrants|all-grants.tsx|displays a table of grants, with filters to filter the grants based on name, status and source|
+|DeleteGrantButton|delete-grant-button.tsx| A button that opens a modal to delete a grant|
+|PrivateGrantProfile|grant-private-profile.tsx|A detailed view of a private grant's profile|
+|PublicGrantDescription|grant-public-description.tsx|Displays the public information of a grant in a table format|
+|PublicGrantForm|grant-public-form.tsx|Displays a form for updating public information of a grant.|
+|PublicGrantProfile|grant-public-profile.tsx|Displays the public grant profile information for a specific grant id.|
+|RegisterGrant|grant-register.tsx|Provides a form for registering a grant|
+
+Filters are implemented in `components/filters`. Filters are components that provide a dropdown list for selecting multiple items. For example:
+* GrantNameFilter from "../filters/grant-name-filter";
+* GrantStatusFilter from "../filters/grant-status-filter";
+* GrantSourceFilter from "../filters/grant-source-filter";
+
+duplicate existing styles, and add the new styles in `_globals.scss`.
