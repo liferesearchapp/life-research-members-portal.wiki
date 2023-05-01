@@ -97,7 +97,8 @@ To create a new page, follow these steps:
 
 Example: For a grants page, create pages/grants/index.tsx that exports a React component:
 
-```const GrantsPage: NextPage = () => {
+```
+const GrantsPage: NextPage = () => {
   return <AllGrants />;
 };
 
