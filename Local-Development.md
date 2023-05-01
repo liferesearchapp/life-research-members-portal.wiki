@@ -164,6 +164,8 @@ Note that `GrantPublicInfo` is added to `/services/_types`, a service that impor
 
 With these steps, you should be able to create and integrate a new page into the Portal successfully. Remember to follow best practices for React and Next.js development and to organize your components and files in a modular manner.
 
+# Testing and debugging tips
+
 Once you have completed the steps above, it's essential to test the new page and its components to ensure that they function as expected.
 
 * Run the development server with `npm run dev` or `yarn dev`.
