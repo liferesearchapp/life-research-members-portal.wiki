@@ -137,7 +137,7 @@ Create a folder in src/components for all the components that will be used for t
 
 |Name|File|Description|
 |---|---|---|
-|AllGrants|all-grants.tsx|displays a table of grants, with filters to filter the grants based on name, status and source|
+|AllGrants|all-grants.tsx|Displays a table of grants, with filters to filter the grants based on name, status and source|
 |DeleteGrantButton|delete-grant-button.tsx| A button that opens a modal to delete a grant|
 |PrivateGrantProfile|grant-private-profile.tsx|A detailed view of a private grant's profile|
 |PublicGrantDescription|grant-public-description.tsx|Displays the public information of a grant in a table format|
