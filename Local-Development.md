@@ -89,7 +89,7 @@ This will guide you through creating a new page and integrating it into the Port
 4. Add context providers and API routes
 
 
-## 1. Create a new page and its components
+## Create a new page and its components
 
 To create a new page, follow these steps:
 
