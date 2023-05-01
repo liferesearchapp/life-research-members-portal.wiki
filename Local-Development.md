@@ -163,3 +163,11 @@ Note that `GrantPublicInfo` is added to `/services/_types`, a service that impor
 `apiRoutes` are located in `routing/api-routes.ts`. This file defines a constant object `ApiRoutes` containing the URLs of all the API endpoints in the application. The URLs are stored as properties of the object. For example, `ApiRoutes.allGrants` is the URL for retrieving all grants.
 
 With these steps, you should be able to create and integrate a new page into the Portal successfully. Remember to follow best practices for React and Next.js development and to organize your components and files in a modular manner.
+
+Once you have completed the steps above, it's essential to test the new page and its components to ensure that they function as expected.
+
+* Run the development server with `npm run dev` or `yarn dev`.
+* Visit the new page in your browser by navigating to the corresponding URL (e.g., http://localhost:3000/grants for the `grants` page).
+* Verify that the components are rendering correctly and that the filters, forms, and other functionality are working as intended.
+* Test the new page and components with different user roles (public, registered user, admin) to ensure proper access control and functionality.
+
