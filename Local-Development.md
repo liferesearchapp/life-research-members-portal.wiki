@@ -109,3 +109,24 @@ export default GrantsPage;
 
 - API functions are defined in src/pages/api and handle HTTP requests and execute queries on the database. More details can be found in the [backend documentation](https://github.com/liferesearchapp/life-research-members-portal/wiki/Backend).
 
+## Add the page to the navigation menu
+
+To access the new page in the navigation menu, edit src/components/navbar/nav-menu.tsx and add it to either generalItems for the public, registeredItems for registered users, or adminItems for admin only.
+
+- Example: To access grants in the navigation:
+
+```
+const generalItems = [
+  { label: en ? "Grants" : "Subvention", href: PageRoutes.allGrants },
+];
+
+```
+
+- Navigate to src/routes/page-routes to add the corresponding page routes:
+
+```
+const PageRoutes = {
+  allGrants: "/grants",
+} as const;
+
+```
