@@ -93,17 +93,17 @@ This will guide you through creating a new page and integrating it into the Port
 
 To create a new page, follow these steps:
 
-* Under src/pages, create a folder with the name of the desired page and add an index.tsx file.
+- Under src/pages, create a folder with the name of the desired page and add an index.tsx file.
 
 Example: For a grants page, create pages/grants/index.tsx that exports a React component:
 
-`const GrantsPage: NextPage = () => {
+```const GrantsPage: NextPage = () => {
   return <AllGrants />;
 };
 
-export default GrantsPage;`
+export default GrantsPage;```
 
-* Later on in that same folder, create a register.tsx file to add new items to the database, and an [id] folder to access either private or public profile of that same module.
+- Later on in that same folder, create a register.tsx file to add new items to the database, and an [id] folder to access either private or public profile of that same module.
 
-* API functions are defined in src/pages/api and handle HTTP requests and execute queries on the database. More details can be found in the [backend documentation](https://github.com/liferesearchapp/life-research-members-portal/wiki/Backend).
+- API functions are defined in src/pages/api and handle HTTP requests and execute queries on the database. More details can be found in the [backend documentation](https://github.com/liferesearchapp/life-research-members-portal/wiki/Backend).
 
