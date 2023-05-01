@@ -78,7 +78,7 @@ Some of these steps may not be necessary depending on the feature, and many step
 
 Try to break it 🔨
 
-#Creating and Integrating a New Page
+# Creating and Integrating a New Page
 
 
 This will guide you through creating a new page and integrating it into the Portal. We will cover the following steps:
@@ -97,13 +97,11 @@ To create a new page, follow these steps:
 
 Example: For a grants page, create pages/grants/index.tsx that exports a React component:
 
-`
-const GrantsPage: NextPage = () => {
+`const GrantsPage: NextPage = () => {
   return <AllGrants />;
 };
 
-export default GrantsPage;
-`
+export default GrantsPage;`
 
 * Later on in that same folder, create a register.tsx file to add new items to the database, and an [id] folder to access either private or public profile of that same module.
 
