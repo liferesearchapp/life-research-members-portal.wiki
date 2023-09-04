@@ -595,7 +595,7 @@ In our development, we have categorized an event into two parts:
 In the event summary (![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/34d862f5-eb49-4cd8-8862-c3526d5329a5)), it displays the **title of the event**, **type of event**, **start date** and **number of next event/s**. Once a user expands, the user can see a detailed view of the **member involved**, **grant**, **partner involved**, and any **product** has resulted such as book, paper etc. 
 
 ### Next Event Expansion
-![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/fda63e8f-5446-44a8-a170-bab43941fa14)
+![image](https://github.com/liferesearchapp/life-research-members-portal/assets/134621073/64d73530-580b-498d-a48b-ebe52053a1f2)
 
 Once the user clicks on the (
 ![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/83960d42-c438-48da-a900-fda8c848e4e3)
