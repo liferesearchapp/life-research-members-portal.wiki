@@ -565,6 +565,82 @@ These are helpers functions that return a list of member names
 |PublicSupervisionForm|supervision-public-form.tsx|This is a form component that allows the user to edit public information of a supervision.|
 |PublicSupervisionProfile|supervision-public-profile.tsx|This component displays the public profile of a supervision.|
 |RegisterSupervision|supervision-register.tsx|This component is a form component to register a new supervision|
+
+## [components/journey](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/page/journey)
+
+### Exploring Events: A Step-by-Step Guide
+Users can navigate to the Events tab to initiate the exploration process. Here, an array of events awaits, as depicted in the illustrative figure below:
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/7b3189e3-853b-4be7-b2f8-6c931e37a4c4)
+
+Upon spotting an event of interest, users can click on it to gain a summary view of the event. In the example below, Event 1 has been selected, leading to a dedicated page that presents a concise summary of the chosen event:
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/90e4fd8c-6792-40a7-9390-c216d67efe7a)
+
+### Journey of Event Page
+
+Under the summarized table mentioned above, a button placed and labeled "Journey of Event". Clicking this button provides a hierarchical view specific to the chosen event. The visualization below illustrates this feature:
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/4326c017-8436-4ddc-b801-759dccf745e7)
+
+### Expandable Options
+In our development, we have categorized an event into two parts:
+1. Event Summary Expansion(
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/34d862f5-eb49-4cd8-8862-c3526d5329a5)
+) ;
+2. Next Event Expansion(
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/83960d42-c438-48da-a900-fda8c848e4e3)
+)
+
+### Event Summary Expansion
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/0056db91-b20e-4d19-ba8d-e1353c021f9d)
+
+In the event summary (![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/34d862f5-eb49-4cd8-8862-c3526d5329a5)), it displays the **title of the event**, **type of event**, **start date** and **number of next event/s**. Once a user expands, the user can see a detailed view of the **member involved**, **grant**, **partner involved**, and any **product** has resulted such as book, paper etc. 
+
+### Next Event Expansion
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/fda63e8f-5446-44a8-a170-bab43941fa14)
+
+Once the user clicks on the (
+![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/83960d42-c438-48da-a900-fda8c848e4e3)
+), it will display the event's child event, if any.
+
+### Pages
+To achiche the abouve pages, a journey folder was created at /src/pages/joe, followed by previous development. Following is the code in this folder:
+```
+import { useRouter } from "next/router";
+import type { NextPage } from "next/types";
+import { useContext, useEffect } from "react";
+import { ActiveAccountCtx } from "../../../services/context/active-account-ctx";
+import CardSkeleton from "../../../components/loading/card-skeleton";
+import PageRoutes from "../../../routing/page-routes";
+
+const PrivatejoePage: NextPage = () => {
+  const router = useRouter();
+  const { localAccount, loading } = useContext(ActiveAccountCtx);
+  const { id: idString } = router.query;
+
+  useEffect(() => {
+    if (!(typeof idString === "string")) {
+      return;
+    }
+    if (loading) return;
+
+    const id = parseInt(idString);
+
+    if (localAccount?.is_admin) {
+      router.replace(PageRoutes.privateEventProfile(id));
+      return;
+    } else {
+      router.replace(PageRoutes.publicEventProfile(id));
+    }
+  }, [localAccount, loading, idString, router]);
+
+  return <CardSkeleton />;
+};
+
+export default PrivatejoePage;
+```
+
+### Routing
+To route these page above, it has been added to our routing page at src/routing/page-routes.ts as  **joe: (id: number) => "/joe/" + id + "/private"**
+
 # Styles
 
 This application using [SCSS](https://sass-lang.com/documentation/syntax) which is a superset of CSS, so all vanilla CSS is still valid.
