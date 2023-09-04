@@ -365,7 +365,7 @@ If there's more than one product, a "View more..." link is displayed when collap
 In summary, the ExpandableProduct component effectively handles the presentation of products related to an event. It allows users to either get a concise overview or delve into the details of the products based on their preferences, thereby enhancing the user experience.
 
 ## API Call
-We have make a few API calls as follows:
+We have made a few API calls as follows:
 
 ### fetchEventTypeById
 ``` async function fetchEventTypeById(eventTypeId: number)```
