@@ -578,7 +578,7 @@ Upon spotting an event of interest, users can click on it to gain a summary view
 ### Journey of Event Page
 
 Under the summarized table mentioned above, a button placed and labeled "Journey of Event". Clicking this button provides a hierarchical view specific to the chosen event. The visualization below illustrates this feature:
-![image](https://github.com/moshi016/life-research-members-portal/assets/134621073/4326c017-8436-4ddc-b801-759dccf745e7)
+![image](https://github.com/liferesearchapp/life-research-members-portal/assets/134621073/d69bbd78-92a6-485a-b1fd-c996351bc26b)
 
 ### Expandable Options
 In our development, we have categorized an event into two parts:
