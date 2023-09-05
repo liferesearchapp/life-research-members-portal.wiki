@@ -1,9 +1,7 @@
 Here are some suggestions for future development and optimizations for the project:
 
 ## Issues in Journey of Event
-**Grant:** We should look into the grant status if we have the grant status more than one for a single event.
-
-**Product:** We also should look into the product type if we have the product type is more than one for a single event.
+First and foremost, we should consider improving alignment and layout for a more polished user interface for the event's journey view. 
 
 ## **Render Reporting**
 
