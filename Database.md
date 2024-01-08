@@ -62,7 +62,7 @@ If making a new database, ensure the _Compute and Storage_ setting is set to _DT
 3. Enter the Username and Password.
 
 * **Username:** `liferesearchapp@life-app-server`
-* **Password:** `[for security concerns, please contact hxu5@uottawa.ca]`
+* **Password:** `[for security concerns, please contact hxu166@uottawa.ca]`
 
 <img src="https://github.com/Hairong-Xu/life-research-members-portal/assets/149320956/b96f3621-8110-42e0-8786-a5a07e77deb2" width="650" >
 
