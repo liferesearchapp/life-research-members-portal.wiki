@@ -122,13 +122,16 @@ To refresh the data, simply click on **Home -> Refresh** in your local .pbi file
 
 Here are several ideas for potential future enhancement:  
 
-**More Visuals**
+* **More Visuals**  
+
 Currently, there are only 3 visuals on the **Organizations** page. We can create more visuals to help users to explore more insights.  
 
-**Accommodate the new database schema & more institutes**
+* **Accommodate the new database schema & more institutes**  
+
 The schema for the LRI database will be modified very soon to adapt to more institutes, e.g. DLRI. It's important to adjust the filter conditions to ensure only one institute's data is included in its dashboard. Also, it would be great to apply the current dashboard structure for future institutes like DLRI, and customize the dashboard theme according to the institute's marketing handbook.  
 
-**Schedule Refresh**
+* **Schedule Refresh**  
+
 Currently, we have to refresh the data manually. It would be great if we could set up the **Schedule Refresh** in the Power BI portal, so the dashboard will refresh itself automatically. This would require the maintainer to set up a personal data gateway. For more information, please refer to Microsoft's official documentation: [Configure scheduled refresh](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh)
 
 
