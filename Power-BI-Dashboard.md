@@ -43,7 +43,7 @@ It is straightforward to switch databases in a Power BI file when the databases 
 
 For example, when you want to change the connection from `lri-database` to `life-database`, just go to **Data Source Settings -> Change Source...**, then change the database name to **life-database**. Click on **OK -> Close** to save your changes and refresh the data, you should be all set.  
 
-<img alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f2b5f5fa-274b-432d-bdae-cb262eabd2a8" width = "700">
+<img alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f2b5f5fa-274b-432d-bdae-cb262eabd2a8" width = "670">
 
 ## Table Relationships
 
@@ -51,7 +51,17 @@ Please note that not all relationships described in the database schema are acti
 
 To view/modify all active relationships, click on **Table View -> Manage Relationships**.
 
-<img width="700" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/56190841-6549-4aed-bf52-a128d9434ff1">
+<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/56190841-6549-4aed-bf52-a128d9434ff1">
+
+## New Tables Created in Power BI
+
+To enable several features, we have created three duplicated member tables for the Supervisions page.
+
+<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aedea728-ef8c-4a97-a734-5b5b19bd8ae7">
+
+You don't have to worry about the maintenance of those tables. Although not defined in the database schema, they will update themselves when the "Members" table gets updated. Please see the PowerQuery of those tables below:  
+
+<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/70f74884-f146-4e8e-afd1-89bba6953862:>
 
 
 
