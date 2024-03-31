@@ -86,6 +86,17 @@ After publishing, click on the first link to access the dashboard online. You ca
 
 <img width="440" src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/b8ff991e-1ecb-4897-9986-d05ec20b6cec">
 
+## Share the Dashboard
+
+You can share the Dashboard once you completed publishing. Configure the sharing options to make sure you are not granting too much rights to the people you shared with.
+
+<img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/0048da87-e6d4-4299-9bdb-bd4c40699d28">
+<img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f0bf3402-375a-400b-801b-16fc1c2d76c6">
+
+
+
+
+
 
 
 
