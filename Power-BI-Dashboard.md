@@ -5,19 +5,19 @@ On the left of the dashboard is a navigation bar. By simply clicking on the icon
 
 * **Members**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/ec33c81f-872a-476b-bf75-126acde2d826" width = "650">
-
+<br />
 * **Organizations**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f045f9fb-1713-429f-8e21-144223bde182" width = "650">
-
+<br />
 * **Products**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/ac7a4d87-e98a-4dd6-b2b6-e71aaca8346b" width = "650">
-
+<br />
 * **Grants**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/620d98d3-bb90-4095-be76-c3d92afdd38c" width = "650">
-
+<br />
 * **Supervisions**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/981e4154-e237-4719-b4f4-0346c6133fe4" width = "650">
-
+<br />
 * **Events**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aae075f6-3914-450b-9d3b-44a9e39cf179" width = "650">
 
