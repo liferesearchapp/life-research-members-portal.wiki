@@ -74,6 +74,19 @@ Then, you will be able to change the color plan for the dashboard. The theme col
 
 <img width="589" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/6807102e-8980-48f9-a035-2376b4382510">
 
+## Publish the Dashboard
+
+Please make sure you publish the dashboard under a Microsoft account that has **Power BI Pro** license.  
+
+Click on **File -> Publish -> Publish to Power BI** to publish the report.  
+
+<img width="440" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/8b5d8953-5e1f-4bb9-a662-90063b5f5397">
+
+After publishing, click on the first link to access the dashboard online. You can also find the dashboard in your OneDrive portal.
+
+<img width="440" src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/b8ff991e-1ecb-4897-9986-d05ec20b6cec">
+
+
 
 
 
