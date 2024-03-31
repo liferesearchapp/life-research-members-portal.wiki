@@ -1,9 +1,14 @@
 # Overview
 
+# Instruction for Users
+
 The Power BI dashboard for LRI was first introduced in Winter 2024. There are 6 pages in total, showing the information of LRI's **Members, Organizations, Products, Grants, Supervisions** and **Events**.  
 
 On the left of the dashboard is a navigation bar. By simply clicking on the icons, the user will be able to navigate to the page easily.  
 
+There is a series of **introduction videos** created for users to explore the data. To get the link to the videos, please contact **Professor Daniel Amyot** `damyot@uottawa.ca`.  
+
+## Dashboard Pages
 * **Members**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/ec33c81f-872a-476b-bf75-126acde2d826" width = "650">  
 
@@ -21,6 +26,10 @@ On the left of the dashboard is a navigation bar. By simply clicking on the icon
 
 * **Events**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aae075f6-3914-450b-9d3b-44a9e39cf179" width = "650">  
+
+## Share the Dashboard with Others
+
+To share the dashboard with others, please refer to the section below: 
 
 # Instructions for Maintainers/Developers
 
@@ -93,9 +102,7 @@ You can share the Dashboard once you completed publishing. Configure the sharing
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/0048da87-e6d4-4299-9bdb-bd4c40699d28">
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f0bf3402-375a-400b-801b-16fc1c2d76c6">
 
-# Instruction for Users
 
-There is a series of introduction videos created for users to explore the data. To get the link to the videos, please contact Professor Daniel Amyot `damyot@uottawa.ca`.
 
 
 
