@@ -9,6 +9,9 @@ On the left of the dashboard is a navigation bar. By simply clicking on the icon
 There is a series of **introduction videos** created for users to explore the data. To get the link to the videos, please contact **Professor Daniel Amyot** `damyot@uottawa.ca`.  
 
 ## Dashboard Pages
+
+The screenshots below are from the sandbox database, thus not reflecting the real data.  
+
 * **Members**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/ec33c81f-872a-476b-bf75-126acde2d826" width = "650">  
 
