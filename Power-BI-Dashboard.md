@@ -9,5 +9,5 @@ On the left of the dashboard is a navigation bar. By simply clicking on the icon
 
 ## Get Data from Azure
 
-Please refer to the section under database: [Connect to Power BI](https://github.com/liferesearchapp/life-research-members-portal/wiki/Database#connect-with-power-bi)
+To get data from Azure, please refer to this section under database: [Connect with Power BI](https://github.com/liferesearchapp/life-research-members-portal/wiki/Database#connect-with-power-bi)
 
