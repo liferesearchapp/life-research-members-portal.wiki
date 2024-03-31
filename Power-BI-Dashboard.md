@@ -55,7 +55,7 @@ To view/modify all active relationships, click on **Table View -> Manage Relatio
 
 ## New Tables Created in Power BI
 
-To enable several features, we have created three duplicated member tables for the Supervisions page.
+To enable several features, we have created three duplicated member tables for the **Supervisions** page.
 
 <img width="300" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aedea728-ef8c-4a97-a734-5b5b19bd8ae7">  
   
@@ -63,6 +63,17 @@ To enable several features, we have created three duplicated member tables for t
 Please do not worry about the maintenance of those tables. Although not defined in the database schema, they will update themselves when the **"Members"** table gets updated. Please see an example of the PowerQuery of those tables below:  
 
 <img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/70f74884-f146-4e8e-afd1-89bba6953862">
+
+## Customize Dashboard Theme
+
+To customize the current theme of the dashboard, go to **Report View -> View -> Customize Current Theme**.
+
+<img width="371" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/7d954807-e10c-49c4-a30a-ad39fe232557">
+
+Then, you will be able to change the color plan for the dashboard. The theme colors currently used for the navigation pane are colors **# 1, 2** and **6**. 
+
+<img width="589" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/6807102e-8980-48f9-a035-2376b4382510">
+
 
 
 
