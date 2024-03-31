@@ -17,3 +17,4 @@ Here is a list of sections in the order they are meant to be read:
 |[[Backend\|Backend]]|A description of how to implement API endpoints and a list of existing endpoints|
 |[[Frontend\|Frontend]]|A description of frontend services, routing, and components|
 |[[Deployment via Heroku\|Deployment via Heroku]]|Instructions for deploying and managing the application on Heroku|
+|[[Power BI Dashboard\|Power BI Dashboard]]|Instructions for maintaining and using the Power BI Dashboard|
