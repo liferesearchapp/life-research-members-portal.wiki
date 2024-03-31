@@ -94,7 +94,7 @@ Then, you will be able to change the color plan for the dashboard. The theme col
 
 ## Publish the Dashboard
 
-Please make sure you publish the dashboard under a Microsoft account that has **Power BI Pro** license.  
+Please make sure you publish the dashboard under a Microsoft account that has a **Power BI Pro** license.  
 
 Click on **File -> Publish -> Publish to Power BI** to publish the report.  
 
@@ -106,10 +106,20 @@ After publishing, click on the first link to access the dashboard online. You ca
 
 ## Share the Dashboard
 
-You can share the Dashboard once you completed publishing. Configure the sharing options to make sure you are not granting too much rights to the people you shared with.
+You can share the Dashboard once you completed publishing. Configure the sharing options to make sure you are not granting too many rights to the people you share with.
 
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/0048da87-e6d4-4299-9bdb-bd4c40699d28">
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f0bf3402-375a-400b-801b-16fc1c2d76c6">
+
+## Refresh the Data
+
+To refresh the data, simply click on **Refresh** in your local .pbi file, and **publish the dashboard again** (to replace the previous dashboard) with the same file name.
+
+# Future Enhancement
+
+Here are several ideas for potential future enhancement:
+1. 
+
 
 
 
