@@ -54,7 +54,7 @@ If making a new database, ensure the _Compute and Storage_ setting is set to _DT
 2. Enter the Server and Database information. Click "OK".
 
 * **Server:** `life-app-server.database.windows.net:1433`
-* **Database:** `lri-database`
+* **Database (Vercel):** `lri-database`
 
 <img src="https://github.com/Hairong-Xu/life-research-members-portal/assets/149320956/e400d4c6-30c0-44fc-993f-3f7286a892aa" width="650" >
 
