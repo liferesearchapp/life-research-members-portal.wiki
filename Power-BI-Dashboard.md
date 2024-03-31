@@ -93,6 +93,12 @@ You can share the Dashboard once you completed publishing. Configure the sharing
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/0048da87-e6d4-4299-9bdb-bd4c40699d28">
 <img width="560" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f0bf3402-375a-400b-801b-16fc1c2d76c6">
 
+# Instruction for Users
+
+There is a series of introduction videos created for users to explore the data. To get the link to the videos, please contact Professor Daniel Amyot `damyot@uottawa.ca`.
+
+
+
 
 
 
