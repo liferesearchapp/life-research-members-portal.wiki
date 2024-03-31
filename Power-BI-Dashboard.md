@@ -40,9 +40,10 @@ Please develop with the **Vercel database** first. You can re-connect the dashbo
 ## Switch Databases in Power BI File
 
 It is straightforward to switch databases in a Power BI file when the databases share the same schemas and table names.  
+
 For example, when you want to change the connection from `lri-database` to `life-database`, just go to **Data Source Settings -> Change Source...**, then change the database name to **life-database**. Click on **OK -> Close** to save your changes and refresh the data, you should be all set.  
 
-<img width="584" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f2b5f5fa-274b-432d-bdae-cb262eabd2a8" width = "650">
+<img width="584" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/f2b5f5fa-274b-432d-bdae-cb262eabd2a8" width = "700">
 
 
 
