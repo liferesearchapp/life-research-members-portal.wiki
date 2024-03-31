@@ -40,6 +40,8 @@ To get the dashboard with refreshed data, please contact the developer to publis
 
 # Instructions for Maintainers/Developers
 
+You are recommended to read the [Instructions for users](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-users) together with the instruction videos before developing.
+
 ## Get Data from Azure
 
 To get data from Azure, please refer to this section under database: [Connect with Power BI](https://github.com/liferesearchapp/life-research-members-portal/wiki/Database#connect-with-power-bi)  
