@@ -3,7 +3,8 @@
 The Power BI dashboard for LRI was first introduced in Winter 2024. There are 6 pages in total, showing the information of LRI's Members, Organizations, Products, Grants, Supervisions and Events.
 On the left of the dashboard is a navigation bar. By simply clicking on the icons, the user will be able to navigate to the page easily.
 
-<img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/703b4ce1-efb4-4e94-b2c5-1e98d158744c" width = "650">
+<img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/ec33c81f-872a-476b-bf75-126acde2d826" width = "650">
+
 
 # Instructions for Maintainers/Developers
 
