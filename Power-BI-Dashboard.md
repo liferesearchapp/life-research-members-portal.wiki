@@ -1,5 +1,9 @@
 # Overview
 
+*** [Instructions for Users](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-users)**
+*** [Instructions for Maintainers/Developers](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-Maintainers/Developers)**
+*** [Future Enhancement](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#future-enhancement)**
+
 # Instructions for Users
 
 The Power BI dashboard for LRI was first introduced in Winter 2024. There are 6 pages in total, showing the information of LRI's **Members, Organizations, Products, Grants, Supervisions** and **Events**.  
