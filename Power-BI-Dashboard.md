@@ -113,7 +113,7 @@ You can share the Dashboard once you completed publishing. Configure the sharing
 
 ## Refresh the Data
 
-To refresh the data, simply click on **Home -> Refresh** in your local .pbi file, and **publish the dashboard again** (to replace the previous dashboard) with the same file name.
+To refresh the data, simply click on **Home -> Refresh** in your local .pbi file, and **[Publish the Dashboard](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-bi-dashboard#Publish-the-Dashboard) again** (to replace the previous dashboard) with the same file name.
 
 <img width="596" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/6f136391-6fdd-423c-939d-bb5476d87792">
 
