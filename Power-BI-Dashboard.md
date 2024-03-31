@@ -57,11 +57,11 @@ To view/modify all active relationships, click on **Table View -> Manage Relatio
 
 To enable several features, we have created three duplicated member tables for the Supervisions page.
 
-<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aedea728-ef8c-4a97-a734-5b5b19bd8ae7">
+<img width="300" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aedea728-ef8c-4a97-a734-5b5b19bd8ae7">  
 
-You don't have to worry about the maintenance of those tables. Although not defined in the database schema, they will update themselves when the "Members" table gets updated. Please see the PowerQuery of those tables below:  
+Please do not worry about the maintenance of those tables. Although not defined in the database schema, they will update themselves when the "Members" table gets updated. Please see the PowerQuery of those tables below:  
 
-<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/70f74884-f146-4e8e-afd1-89bba6953862:>
+<img width="650" alt="image" src="https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/70f74884-f146-4e8e-afd1-89bba6953862">
 
 
 
