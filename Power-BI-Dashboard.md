@@ -11,3 +11,8 @@ On the left of the dashboard is a navigation bar. By simply clicking on the icon
 
 To get data from Azure, please refer to this section under database: [Connect with Power BI](https://github.com/liferesearchapp/life-research-members-portal/wiki/Database#connect-with-power-bi)
 
+Please develop with the **Vercel database** first. You can re-connect the dashboard to LRI's working database once your updates get approved.
+
+
+
+
