@@ -34,6 +34,10 @@ The screenshots below are from the sandbox database, thus not reflecting the rea
 
 To share the dashboard with others, please open the dashboard and refer to the section below: [Share the Dashboard](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#share-the-dashboard)
 
+## Refresh the Dashboard
+
+To get the dashboard with refreshed data, please contact the developer to publish a refreshed version for you with **the same file name**.
+
 # Instructions for Maintainers/Developers
 
 ## Get Data from Azure
