@@ -13,6 +13,14 @@ To get data from Azure, please refer to this section under database: [Connect wi
 
 Please develop with the **Vercel database** first. You can re-connect the dashboard to LRI's working database once your updates get approved.
 
+* **Server:** `life-app-server.database.windows.net:1433`
+* **Database (Vercel):** `lri-database`
+* **Database (Working):** `life-database`
+* **Username:** `liferesearchapp@life-app-server`
+* **Password:** `[for security concerns, please contact hxu166@uottawa.ca]`
 
+## Switch Databases in Power BI File
+
+To switch databases in a Power BI file, it would be easier if the databases shared the same schemas and table names.
 
 
