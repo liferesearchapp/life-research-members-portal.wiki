@@ -1,8 +1,11 @@
 # Overview
 
-*** [Instructions for Users](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-users)**
-*** [Instructions for Maintainers/Developers](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-Maintainers/Developers)**
-*** [Future Enhancement](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#future-enhancement)**
+* [Instructions for Users](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-users)  
+
+* [Instructions for Maintainers/Developers](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-Maintainers/Developers)  
+
+* [Future Enhancement](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#future-enhancement)  
+
 
 # Instructions for Users
 
