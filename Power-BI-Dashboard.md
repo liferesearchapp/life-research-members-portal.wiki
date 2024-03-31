@@ -27,7 +27,7 @@ There is a series of **introduction videos** created for users to explore the da
 * **Events**
 <img src = "https://github.com/liferesearchapp/life-research-members-portal/assets/149320956/aae075f6-3914-450b-9d3b-44a9e39cf179" width = "650">  
 
-## Share the Dashboard
+## Share the Dashboard with Others
 
 To share the dashboard with others, please open the dashboard and refer to the section below: [Share the Dashboard](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#share-the-dashboard)
 
