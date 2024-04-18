@@ -18,3 +18,4 @@ Here is a list of sections in the order they are meant to be read:
 |[[Frontend\|Frontend]]|A description of frontend services, routing, and components|
 |[[Deployment via Heroku\|Deployment via Heroku]]|Instructions for deploying and managing the application on Heroku|
 |[[Power BI Dashboard\|Power BI Dashboard]]|Instructions for maintaining and using the Power BI Dashboard|
+|[[Institute-Wise-Database-Design\|Institute-Wise-Database-Design-Decisions-and-Explanation]]|Detailed explanation of database design decisions and schema changes to support multiple institutes|
