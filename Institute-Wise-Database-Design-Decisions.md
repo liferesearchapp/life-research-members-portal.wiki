@@ -76,28 +76,3 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | institute       | institute        | Relation to the institute (foreign key reference).             |
 | organization    | organization     | Relation to the organization (foreign key reference).          |
 | @@id            | [organizationId, instituteId] | Composite key of organizationId and instituteId.|
-
-
-**Account Model Updates:**
-- The addition of the `is_super_admin` and removal of the `is_admin` column emphasize the introduction of more flexible and powerful administrative roles across the portal.
-
-| Field           | Type                 | Description                                                      |
-|-----------------|----------------------|------------------------------------------------------------------|
-| id              | Int                  | Unique identifier for each account, autoincremented.             |
-| login_email     | String               | Unique login email address.                                      |
-| microsoft_id    | String?              | Optional Microsoft ID.                                           |
-| first_name      | String               | First name of the user.                                          |
-| last_name       | String               | Last name of the user.                                           |
-| last_login      | DateTime?            | Date and time of the last login, optional.                       |
-| ~~is_admin~~    | ~~Boolean~~          | ~~Flag indicating whether the user is an admin of a single institute.~~ |
-| is_super_admin  | Boolean              | Flag indicating whether the user is a superadmin with overarching administrative rights. |
-| instituteAdmin  | instituteAdmin[]     | List of institute admin roles associated with the account, allowing for institute-specific admin privileges. |
-| member          | member?              | Optional member association.                                     |
-
-**Changes:**
-- The `is_admin` field has been removed to phase out the single-institute admin roles.
-- Introduced `is_super_admin` for administrative authority across all institutes.
-- Added `instituteAdmin` to manage roles that are specific to each institute.
-
-**InstituteAdmin Model:**
-- Manages the relationship between institute admins and their respective institutes and accounts, facilitating targeted and effective administrative control within specific institutes.
