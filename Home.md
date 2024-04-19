@@ -20,5 +20,6 @@ Here is a list of sections in the order they are meant to be read:
 |[[Power BI Dashboard\|Power BI Dashboard]]|Instructions for maintaining and using the Power BI Dashboard|
 |[[Multi‐Institute-Database-Design\|Multi‐Institute-Database-Design-Decisions]]|Detailed explanation of database design decisions and schema changes to support multiple institutes|
 |[[Multi‐Institute-Frontend-Support\|Multi‐Institute-Frontend-Support]]|Detailed explanation of frontend changes to support multiple institutes|
-|[[Multi‐Institute-Admin-Support\|Multi‐Institute-Admin-Support]]|Detailed explanation of how multi institute admin works|
 |[[Multi‐Institute Backend Support\|Multi‐Institute Backend Support]]|Detailed explanation of passing institute identifiers to backend |
+|[[Multi‐Institute-Admin-Support\|Multi‐Institute-Admin-Support]]|Detailed explanation of how multi institute admin works|
+
