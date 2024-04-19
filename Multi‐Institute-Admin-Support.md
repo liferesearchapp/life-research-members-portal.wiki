@@ -2,6 +2,43 @@
 
 The application ensures that administrative rights and access are appropriately managed across multiple institutes. This involves both frontend and backend strategies to effectively control and restrict administrative functionalities based on the user's roles and associations with institutes.
 
+
+**Database Changes:- Account Model Updates:**
+- The addition of the `is_super_admin` and removal of the `is_admin` column emphasize the introduction of more flexible and powerful administrative roles across the portal.
+
+| Field           | Type                 | Description                                                      |
+|-----------------|----------------------|------------------------------------------------------------------|
+| id              | Int                  | Unique identifier for each account, autoincremented.             |
+| login_email     | String               | Unique login email address.                                      |
+| microsoft_id    | String?              | Optional Microsoft ID.                                           |
+| first_name      | String               | First name of the user.                                          |
+| last_name       | String               | Last name of the user.                                           |
+| last_login      | DateTime?            | Date and time of the last login, optional.                       |
+| ~~is_admin~~    | ~~Boolean~~          | ~~Flag indicating whether the user is an admin of a single institute.~~ |
+| is_super_admin  | Boolean              | Flag indicating whether the user is a superadmin with overarching administrative rights. |
+| instituteAdmin  | instituteAdmin[]     | List of institute admin roles associated with the account, allowing for institute-specific admin privileges. |
+| member          | member?              | Optional member association.                                     |
+
+**Changes:**
+- The `is_admin` field has been removed to phase out the single-institute admin roles.
+- Introduced `is_super_admin` for administrative authority across all institutes.
+- Added `instituteAdmin` to manage roles that are specific to each institute.
+
+**InstituteAdmin Model:**
+- Manages the relationship between institute admins and their respective institutes and accounts, facilitating targeted and effective administrative control within specific institutes.
+
+| Field        | Type          | Description                                                      |
+|--------------|---------------|------------------------------------------------------------------|
+| memberId     | Int           | ID of the member.                                                |
+| instituteId  | Int           | ID of the institute.                                             |
+| accountId    | Int           | ID of the account.                                               |
+| account      | account       | Relation to the account (foreign key reference).                 |
+| institute    | institute     | Relation to the institute (foreign key reference).               |
+| member       | member        | Relation to the member (foreign key reference).                  |
+| @@id         | [accountId, instituteId] | Composite key of accountId and instituteId.           |
+
+These tables provide a clear overview of each model's attributes and their roles within the database schema.
+
 ## Frontend Changes
 
 ### Super Admin in Authorization File
