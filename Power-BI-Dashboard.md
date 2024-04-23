@@ -60,7 +60,7 @@ Please develop with the **Vercel database** first. You can re-connect the dashbo
 * **Database (Vercel):** `lri-database`
 * **Database (Working):** `life-database`
 * **Username:** `liferesearchapp@life-app-server`
-* **Password:** `[for security concerns, please contact hxu166@uottawa.ca]`
+* **Password:** `[for security concerns, please contact damyot@uottawa.ca or hairong_xu@outlook.com]`
 
 ## Switch Databases in Power BI File
 
