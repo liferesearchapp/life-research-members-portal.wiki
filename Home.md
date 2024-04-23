@@ -22,4 +22,5 @@ Here is a list of sections in the order they are meant to be read:
 |[[Multi‐Institute-Frontend-Support\|Multi‐Institute-Frontend-Support]]|Detailed explanation of frontend changes to support multiple institutes|
 |[[Multi‐Institute Backend Support\|Multi‐Institute Backend Support]]|Detailed explanation of passing institute identifiers to backend |
 |[[Multi‐Institute-Admin-Support\|Multi‐Institute-Admin-Support]]|Detailed explanation of how multi institute admin works|
+|[[Testing-and-Migration-Guide\|Testing-and-Migration-Guide]]|Basic Explanation about testing and how to migrate from current version to multi-institute version |
 
