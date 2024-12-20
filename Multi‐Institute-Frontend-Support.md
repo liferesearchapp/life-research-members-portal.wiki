@@ -20,17 +20,17 @@ This new structure facilitates the management of institute-specific content and 
 
 ## Institute Selector Dropdown
 
-When users visit the main route, they are now greeted with an institute selector dropdown. This tool is crucial for users who are part of multiple institutes, as it allows them to select which institute's information they wish to access.
+When users visit the main route, they are now greeted with an institute selector dropdown. This tool is crucial in supporting multiple institutes as it allows users to select which active institute's information they wish to access.
 
 ![Institute Selector](https://github.com/liferesearchapp/life-research-members-portal/assets/35835109/86fe98e3-1325-4ef9-acb6-f54c0e1cb2bc)
 
-The dropdown is consistently accessible through the navbar, allowing users to switch between their associated institutes with ease.
+The dropdown is consistently accessible through the navbar, allowing users to switch between active institutes with ease.
 
 The `InstituteSelector` component is responsible for allowing users to switch between institutes. This functionality is crucial for a multi-institute platform, ensuring the context of the institute remains central to the user experience.
 
 Here's a brief explanation of how the `InstituteSelector` works:
 
-- The component consumes the `MemberInstituteCtx` to access the list of institutes associated with the member.
+- The component consumes the `InstituteSelectorCtx` to access the list of all active institutes.
 - It uses the `useSelectedInstitute` hook to get and set the currently selected institute.
 - Upon loading, the component checks for an institute identifier in the URL. If found, it attempts to set this as the current institute.
 - If no identifier is present, or the identifier does not match any institutes, the user is redirected to the home route and prompted to select an institute.
