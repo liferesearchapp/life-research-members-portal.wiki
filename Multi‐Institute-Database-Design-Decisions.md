@@ -81,6 +81,7 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 
 **InstituteAdmin Model:**
 - Manages the many-to-many relationships between members, accounts and institutes, allowing admins administrative privilages in multiple institutes.
+
 | Field           | Type             | Description                                                    |
 |-----------------|------------------|----------------------------------------------------------------|
 | memberId        | Int              | ID of the member.                                              |
