@@ -41,6 +41,7 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | organizations   | OrganizationInstitute[] | List of organizations linked to the institute.                |
 | products        | productInstitute[]      | List of products associated with the institute.               |
 | supervisions    | supervision[]           | List of supervisions specific to the institute.               |
+| is_active       | Boolean                 | Active/Inactive flag, default active (true).                  |
 
 
 **MemberInstitute Model:**
@@ -75,4 +76,17 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | instituteId     | Int              | ID of the institute.                                           |
 | institute       | institute        | Relation to the institute (foreign key reference).             |
 | organization    | organization     | Relation to the organization (foreign key reference).          |
-| @@id            | [organizationId, instituteId] | Composite key of organizationId and instituteId.|
+| @@id            | [organizationId, instituteId] | Composite key of organizationId and instituteId.  |
+
+
+**InstituteAdmin Model:**
+- Manages the many-to-many relationships between members, accounts and institutes, allowing admins administrative privilages in multiple institutes.
+| Field           | Type             | Description                                                    |
+|-----------------|------------------|----------------------------------------------------------------|
+| memberId        | Int              | ID of the member.                                              |
+| instituteId     | Int              | ID of the institute.                                           |
+| accountId       | Int              | ID of the account.                                             |
+| account         | account          | Relation to the account (foreign key reference).               |
+| institute       | institute        | Relation to the institute (foreign key reference).             |
+| member          | member           | Relation to the member (foreign key reference).                |
+| @@id            | [accountId, instituteId] | Composite key of accountId and instituteId.            |
