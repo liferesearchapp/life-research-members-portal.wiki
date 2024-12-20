@@ -1,6 +1,6 @@
 ## Institute Wise Database Design Decisions and Explanation
 
-As part of the effort to enhance the portal for the multiple institutes, significant changes have been made to the underlying database architecture to support multiple institutes. The primary goal of these changes was to ensure that certain elements of the database are shared across different institutes, while others remain unique to each institute. Below is an explanation of these design decisions:
+As part of the effort to enhance the portal for the multiple institutes, significant changes have been made to the underlying database architecture to support multiple institutes. The primary goal of these changes was to ensure that certain elements of the database are shared across different institutes, while others remain unique to each institute. As such, for the shared elements a new table was created for each to manage the many-to-many relationship between the elements and the institutes. For unique elements, they gained an additional field holding the foreign key to the institute model - instituteId. Below is a more detailed explanation of these design decisions:
 
 ### Shared and Unique Elements Across Institutes
 
