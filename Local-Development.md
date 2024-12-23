@@ -13,6 +13,7 @@
 - [SCSS Intellisense](https://marketplace.visualstudio.com/items?itemName=mrmlnc.vscode-scss) Intellisense for SCSS files (code completion, hover tooltips, signature help)
 - [CSS Variable Autocomplete](https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables) Autocomplete for CSS variables like `var(--volcano-5)`, useful for browsing colors from [`src/styles/_antd-colors.scss`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/styles/_antd-colors.scss)
 
+[Microsoft SQL Server (Developer)](https://www.microsoft.com/en-ca/sql-server/sql-server-downloads) For creating a localhost server (See [Prisma SQL Server on Windows (Local)](https://www.prisma.io/docs/orm/overview/databases/sql-server/sql-server-local) for setup intructions).
 [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) For editing the database.
 
 A minimum of two desktop browsers and one mobile browser, for manual testing.
@@ -41,7 +42,7 @@ DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-da
 
 Localhost example:
 ```.env
-DATABASE_URL_TEST="sqlserver://localhost:1433;database=**your-test-database-name**;integratedSecurity=true;trustServerCertificate=true;"
+DATABASE_URL_TEST="sqlserver://localhost:1433;database={your_test_database_name_here};integratedSecurity=true;trustServerCertificate=true;"
 ```
 
 5\. Localhost Testing Database Setup:
