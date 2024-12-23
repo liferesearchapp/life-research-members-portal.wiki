@@ -39,6 +39,8 @@ The application ensures that administrative rights and access are appropriately 
 
 These tables provide a clear overview of each model's attributes and their roles within the database schema.
 
+![image](https://github.com/user-attachments/assets/92245ebc-723c-4ce4-a0df-dc0591629187)
+
 ## Frontend Changes
 
 ### Super Admin in Authorization File
