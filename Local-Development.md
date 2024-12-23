@@ -39,7 +39,17 @@ Example `.env` file:
 DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
 ```
 
-5\. To run in development mode (automatic reloads on change): `npm run dev`
+Localhost example:
+```.env
+DATABASE_URL_TEST="sqlserver://localhost:1433;database=**your-test-database-name**;integratedSecurity=true;trustServerCertificate=true;"
+```
+
+5\. Localhost Testing Database Setup:
+   - Insert at least 1 entry into tables: event_type, faculty, level, member_type, org_scope, org_type, product_type, source, status, target and topic (See [Database](https://github.com/liferesearchapp/life-research-members-portal/wiki/Database) for relations).
+   - (Single-Institute Only) Insert a admin account entry into the account table.
+   - (Multi-Institute Only) Insert a super admin account entry into the account table and the initial/first institute into the institute table. Establish membership between the two by adding a related entry into the member, memberInstitute and instituteAdmin (so that the "at least 1 admin per institute" condition is fulfilled, though super admins can self-assign to the admin role of the selected institute through their account profile) tables.
+
+6\. To run in development mode (automatic reloads on change): `npm run dev`
 
 The app can be found at `http://localhost:3000` in a web browser.
 
