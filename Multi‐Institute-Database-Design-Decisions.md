@@ -43,7 +43,6 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | supervisions    | supervision[]           | List of supervisions specific to the institute.               |
 | is_active       | Boolean                 | Active/Inactive flag, default active (true).                  |
 
-
 **MemberInstitute Model:**
 - Manages the many-to-many relationships between members and institutes, allowing members to be affiliated with multiple institutes.
 
@@ -54,6 +53,8 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | institute    | institute     | Relation to the institute (foreign key reference).       |
 | member       | member        | Relation to the member (foreign key reference).          |
 | @@id         | [memberId, instituteId] | Composite key of memberId and instituteId.     |
+
+![image](https://github.com/user-attachments/assets/630b1fcd-6ecf-4aab-8e83-ed39da79bf22)
 
 **ProductInstitute Model:**
 - Similar to the `memberInstitute` model, this manages the relationships between products and institutes.
@@ -66,6 +67,7 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | product      | product       | Relation to the product (foreign key reference).         |
 | @@id         | [productId, instituteId] | Composite key of productId and instituteId. |
 
+![image](https://github.com/user-attachments/assets/752543e5-cd85-4264-afb0-a1081d94795b)
 
 **OrganizationInstitute Model:**
 - Handles the affiliations between organizations and institutes, allowing for shared administrative and organizational structures across institutes.
@@ -78,16 +80,6 @@ As part of the effort to enhance the portal for the multiple institutes, signifi
 | organization    | organization     | Relation to the organization (foreign key reference).          |
 | @@id            | [organizationId, instituteId] | Composite key of organizationId and instituteId.  |
 
+![image](https://github.com/user-attachments/assets/bd3125ac-52bd-41c5-9e63-9bfdefd17d13)
 
-**InstituteAdmin Model:**
-- Manages the many-to-many relationships between members, accounts and institutes, allowing admins administrative privilages in multiple institutes.
-
-| Field           | Type             | Description                                                    |
-|-----------------|------------------|----------------------------------------------------------------|
-| memberId        | Int              | ID of the member.                                              |
-| instituteId     | Int              | ID of the institute.                                           |
-| accountId       | Int              | ID of the account.                                             |
-| account         | account          | Relation to the account (foreign key reference).               |
-| institute       | institute        | Relation to the institute (foreign key reference).             |
-| member          | member           | Relation to the member (foreign key reference).                |
-| @@id            | [accountId, instituteId] | Composite key of accountId and instituteId.            |
+The InstituteAdmin model can be viewed in [Multi-Institute-Admin-Support](https://github.com/liferesearchapp/life-research-members-portal/wiki/Multi%E2%80%90Institute-Admin-Support).
