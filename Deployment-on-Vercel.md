@@ -17,7 +17,7 @@ NEXT_PUBLIC_API_URL: API endpoint for the application.
 DATABASE_URL: Database connection string.
 For database connection strings, you can retrieve these from your database provider (e.g., Azure, MongoDB, or any other service).
 
-**## Deploying**
+## **Deploying**
 There are two primary methods to deploy your application:
 
 1.Automatic Deployment
