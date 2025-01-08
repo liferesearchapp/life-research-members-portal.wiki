@@ -14,19 +14,20 @@ To ensure the application functions correctly, set up the required environment v
 1. Go to your project on Vercel.
 2. Navigate to Settings -> Environment Variables.
 3. Add each variable as a key-value pair. For example:
-NEXT_PUBLIC_API_URL: API endpoint for the application.
-DATABASE_URL: Database connection string.
-For database connection strings, you can retrieve these from your database provider (e.g., Azure, MongoDB, or any other service).
+    * NEXT_PUBLIC_API_URL: API endpoint for the application.
+    * DATABASE_URL: Database connection string.
+
+For database connection strings, you can retrieve these from your database provider (e.g., Azure).
 
 ## **Deploying**
 There are two primary methods to deploy your application:
 
-1.Automatic Deployment
+1. Automatic Deployment
 Ensure the Vercel project is linked to your GitHub repository.
 Push changes to the linked branch (e.g., main or master).
 Vercel will automatically build and deploy the latest commit.
 
-2.Manual Deployment
+2. Manual Deployment
 Install the Vercel CLI:
 npm install -g vercel
 
