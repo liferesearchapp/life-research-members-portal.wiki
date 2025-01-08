@@ -1,4 +1,4 @@
-**## Overview**
+##**Overview** 
 Vercel is a modern web hosting platform optimized for Next.js applications. It simplifies deployment and provides features like automatic integration with Git repositories, serverless functions, and analytics.
 
 ## **Creating a New Application**
