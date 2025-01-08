@@ -36,8 +36,8 @@ Navigate to your project directory and run:
 vercel --prod
 Follow the prompts to complete the deployment.
 
-**## Multi-Institute (RIMS) Version Deployment**
+## **Multi-Institute (RIMS) Version Deployment**
 
 This version of the portal , which supports  multi-institute functionalities, is deployed on Vercel. You can access it here:
 
-[Multi-Institute Version](https://life-research-members-portal.vercel.app/)
+(https://life-research-members-portal.vercel.app/)
