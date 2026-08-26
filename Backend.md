@@ -300,6 +300,18 @@ CI will tell you if you have missed a step, and the failure message names the fi
 
 # Event journey
 
+> ### ⚠️ Not in the product
+>
+> **The Event Journey feature was never merged.** It exists only on the unmerged
+> `life-research-members-portal-moshee` branch (commit `08a37c1`, September 2023), whose pull
+> request was closed as superseded in August 2026. There is no `journey` directory in `main`, and
+> nothing in the shipped code references `Journey` or `Expandable*`.
+>
+> Kept as a record of the design and of work done. Read it as a proposal, not as documentation of
+> behaviour you can find in the running system — and note that the branch predates React 19,
+> Next 15, and multi-institute scoping, so it would need substantial work to revive.
+
+
 First of all, the code has been modified to add the "Journey of Event" button at /src/components/events/event-private-profile.tsx 
 as shown in the figure below:
 

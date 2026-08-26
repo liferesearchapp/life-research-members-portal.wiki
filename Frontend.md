@@ -4,6 +4,30 @@ This document relates to all files within the [`src`](https://github.com/liferes
 
 The [Ant Design](https://ant.design/) UI library was used for some pre-made components.
 
+## The stack, and the shell every page renders inside
+
+**React 19, Next.js 15 (Pages Router), Ant Design 5, Sass, Recharts 3.** Note the Pages Router,
+not the App Router: routes come from file names under `src/pages`, and there are no server
+components here.
+
+`src/pages/_app.tsx` wraps every page in the same shell, and the order matters:
+
+| Layer | Does |
+|---|---|
+| `MsalProvider` | Microsoft sign-in. Everything below can ask who the user is. |
+| `App` (antd) | Message and modal context for antd. |
+| `AllContextProviders` | Every service context at once — see `_ctx-bundler.tsx`. |
+| `InstituteBrandingTheme` | Applies the selected institute's colours and logos to the antd theme. |
+| `Navbar` | Always rendered, including when no institute is selected. |
+| `InstituteGuard` | **Blocks the page until an institute is chosen**, showing a selector instead. |
+
+That last one surprises people: `/admin-reports` is cross-institute, but a super admin still has to
+pick *some* institute before it renders, because the guard sits above the whole tree. Exempting a
+route is a one-line change in `_app.tsx`.
+
+`antd-react19-patch` is imported first, before anything else. antd 5 needs a compatibility patch to
+render under React 19; without that import the app breaks in ways that look unrelated.
+
 # Services
 
 This section relates to the files within [`src/services`](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/services).
@@ -239,6 +263,67 @@ const { faculties } = useContext(FacultiesCtx);
 
 [Next.js Pages](https://nextjs.org/docs/basic-features/pages) are how Next.js handles routing.
 
+## Route inventory
+
+**46 routes**, generated from `src/pages`. Two shapes matter:
+
+- **`/[instituteId]/...`** — everything scoped to one institute (its members, products, grants,
+  events, supervisions, partners, accounts, topics, reports). `[instituteId]` is the institute's
+  `urlIdentifier`, not its numeric id.
+- **Top-level `/members/[id]`, `/products/[id]`, ...** — an individual record, reached from a list.
+  Each has `public` and `private` variants, and the private one serves personal data (which is why
+  those API routes are the ones the audit log records).
+
+| Route | File |
+|---|---|
+| `/404` | `src/pages/404.tsx` |
+| `/` | `src/pages/index.tsx` |
+| `/register` | `src/pages/register.tsx` |
+| `/accounts/[id]` | `src/pages/accounts/[id].tsx` |
+| `/admin-reports/[pageId]` | `src/pages/admin-reports/[pageId].tsx` |
+| `/admin-reports` | `src/pages/admin-reports/index.tsx` |
+| `/events/[id]` | `src/pages/events/[id]/index.tsx` |
+| `/events/[id]/private` | `src/pages/events/[id]/private.tsx` |
+| `/events/[id]/public` | `src/pages/events/[id]/public.tsx` |
+| `/grants/[id]` | `src/pages/grants/[id]/index.tsx` |
+| `/grants/[id]/private` | `src/pages/grants/[id]/private.tsx` |
+| `/grants/[id]/public` | `src/pages/grants/[id]/public.tsx` |
+| `/institutes/[id]` | `src/pages/institutes/[id].tsx` |
+| `/institutes` | `src/pages/institutes/index.tsx` |
+| `/institutes/register-institute` | `src/pages/institutes/register-institute.tsx` |
+| `/members/[id]` | `src/pages/members/[id]/index.tsx` |
+| `/members/[id]/private` | `src/pages/members/[id]/private.tsx` |
+| `/members/[id]/public` | `src/pages/members/[id]/public.tsx` |
+| `/my-profile` | `src/pages/my-profile/index.tsx` |
+| `/partners/[id]` | `src/pages/partners/[id]/index.tsx` |
+| `/partners/[id]/private` | `src/pages/partners/[id]/private.tsx` |
+| `/partners/[id]/public` | `src/pages/partners/[id]/public.tsx` |
+| `/products/[id]` | `src/pages/products/[id]/index.tsx` |
+| `/products/[id]/private` | `src/pages/products/[id]/private.tsx` |
+| `/products/[id]/public` | `src/pages/products/[id]/public.tsx` |
+| `/supervisions/[id]` | `src/pages/supervisions/[id]/index.tsx` |
+| `/supervisions/[id]/private` | `src/pages/supervisions/[id]/private.tsx` |
+| `/supervisions/[id]/public` | `src/pages/supervisions/[id]/public.tsx` |
+| `/[instituteId]` | `src/pages/[instituteId]/index.tsx` |
+| `/[instituteId]/accounts` | `src/pages/[instituteId]/accounts/index.tsx` |
+| `/[instituteId]/events` | `src/pages/[instituteId]/events/index.tsx` |
+| `/[instituteId]/events/register` | `src/pages/[instituteId]/events/register.tsx` |
+| `/[instituteId]/grants` | `src/pages/[instituteId]/grants/index.tsx` |
+| `/[instituteId]/grants/register` | `src/pages/[instituteId]/grants/register.tsx` |
+| `/[instituteId]/members` | `src/pages/[instituteId]/members/index.tsx` |
+| `/[instituteId]/partners` | `src/pages/[instituteId]/partners/index.tsx` |
+| `/[instituteId]/partners/register-partner` | `src/pages/[instituteId]/partners/register-partner.tsx` |
+| `/[instituteId]/partners/register` | `src/pages/[instituteId]/partners/register.tsx` |
+| `/[instituteId]/products` | `src/pages/[instituteId]/products/index.tsx` |
+| `/[instituteId]/products/register` | `src/pages/[instituteId]/products/register.tsx` |
+| `/[instituteId]/reports/[pageId]` | `src/pages/[instituteId]/reports/[pageId].tsx` |
+| `/[instituteId]/reports` | `src/pages/[instituteId]/reports/index.tsx` |
+| `/[instituteId]/supervisions` | `src/pages/[instituteId]/supervisions/index.tsx` |
+| `/[instituteId]/supervisions/register-supervision` | `src/pages/[instituteId]/supervisions/register-supervision.tsx` |
+| `/[instituteId]/supervisions/register` | `src/pages/[instituteId]/supervisions/register.tsx` |
+| `/[instituteId]/topics` | `src/pages/[instituteId]/topics/index.tsx` |
+
+
 Routes are generated based on the _file names_ within [`src/pages`](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/pages). For example, `pages/register.tsx` generates a route at `<domain root>/register`.
 
 The file name `index` will resolve to the path of the parent directory. For example, `pages/members/index.tsx` generates a route at `<domain root>/members`
@@ -284,18 +369,33 @@ Although the backend is protected against unauthorized requests, we'd prefer if 
 
 If a user tries to navigate to a route that is not meant for them to see, we should not load the page, and instead redirect the user or display a message.
 
-This application handles that case with a `PageAuthGuard` component.
+> **These guards are user experience, not security.** They decide what to render; they do not
+> protect data. Every one of them runs in the browser, where the user can change the answer. The
+> access decision that counts is the one the API makes — see [[Security Model|Security-Model]]. A
+> guard exists so an unauthorized user sees a clear message instead of a broken page, not so the
+> data stays safe.
 
-There are 4 types of authorizations defined:
+There are four guards:
+
+| Guard | Where | Does |
+|---|---|---|
+| `InstituteGuard` | `src/components/institute-guard.tsx` | Wraps the whole app. If no institute is selected, renders a selector and a prompt instead of the page. |
+| `PageAuthGuard` | `src/components/auth-guard/page-auth-guard.tsx` | Takes a list of `Authorizations` and an optional id; renders the page only if the account satisfies one. Shows a spinner while the account is still loading. |
+| `ContentAuthGuard` | `src/components/auth-guard/content-auth-guard.tsx` | The same idea for a region *within* a page, so a member can see a profile while the admin-only panel on it stays hidden. |
+| `InstituteManagementGuard` | `src/components/auth-guard/institute-management-guard.tsx` | Gates institute administration screens on rights over that specific institute. |
+
+There are 6 types of authorizations defined:
 
 [`src/components/auth-guard/authorizations.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/components/auth-guard/authorizations.ts)
 
 ```typescript
 enum Authorizations {
-  admin = "admin", // admins only
-  registered = "registered", // any registered account
-  matchAccountId = "match account id", // must have matching account id to a route
-  matchMemberId = "match member id", // must have matching member id to a route
+  admin = "admin",                     // institute admin, for the selected institute
+  member = "member",                   // member of the selected institute
+  superAdmin = "superadmin",           // super admin, system-wide
+  registered = "registered",           // any registered account
+  matchAccountId = "match account id", // the route's [id] is the caller's own account
+  matchMemberId = "match member id",   // the route's [id] is the caller's own member record
 }
 ```
 
@@ -566,7 +666,106 @@ These are helpers functions that return a list of member names
 |PublicSupervisionProfile|supervision-public-profile.tsx|This component displays the public profile of a supervision.|
 |RegisterSupervision|supervision-register.tsx|This component is a form component to register a new supervision|
 
+## [components/auth-guard](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/auth-guard)
+
+See **Auth Guards** above — these decide what renders, not what is permitted.
+
+|Name|File|Description|
+|---|---|---|
+|Authorizations|authorizations.ts|The enum of authorization kinds a guard can require|
+|PageAuthGuard|page-auth-guard.tsx|Renders a whole page only for accounts satisfying one of the given authorizations|
+|ContentAuthGuard|content-auth-guard.tsx|The same test applied to a region within a page, so part of a profile can be hidden while the rest shows|
+|InstituteManagementGuard|institute-management-guard.tsx|Gates institute administration screens on rights over that particular institute|
+
+## [components/institutes](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/institutes)
+
+The institute is the tenant, so these cover creating one, editing it, and applying its branding.
+
+|Name|File|Description|
+|---|---|---|
+|AllInstitutes|all-institutes.tsx|Table of every institute, for super admins|
+|InstituteProfile|institute-profile.tsx|An institute's profile, wrapping the form below|
+|InstituteForm|institute-form.tsx|Edits an institute: names, descriptions, URL identifier, branding|
+|InstituteDescription|institute-description.tsx|Read-only description list of an institute's details|
+|RegisterInstitute|register-institute.tsx|Form for creating a new institute|
+|BrandingInputs|branding-inputs.tsx|Colour pickers and logo uploads; reads uploaded files as data URLs|
+|InstituteBrandingTheme|institute-branding-theme.tsx|Applies the selected institute's colours to the antd theme, app-wide|
+
+## [components/topics](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/topics)
+
+Grant topics are enabled per institute, so an institute sees only its own list.
+
+|Name|File|Description|
+|---|---|---|
+|InstituteTopicManager|institute-topic-manager.tsx|Add, edit and activate/deactivate the topics available to an institute|
+|TopicSelector|topic-selector.tsx|Select control for choosing topics|
+|TopicTag|topic-tag.tsx|Renders a topic as an antd tag|
+
+## [components/targets](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/targets)
+
+|Name|File|Description|
+|---|---|---|
+|TargetSelector|target-selector.tsx|Select control for a product's target audiences|
+|TargetTag|target-tag.tsx|Renders a target as an antd tag|
+
+## [components/icons](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/components/icons)
+
+|Name|File|Description|
+|---|---|---|
+|CvIcon|cv-icon.tsx|Icon for a member's CV link|
+|WebsiteIcon|website-icon.tsx|Icon for a member's website link|
+|TikTokIcon|tiktok-icon.tsx|Icon for a member's TikTok link|
+
+## Added to existing groups since the tables above were written
+
+Filled in from the code; the descriptions are short on purpose.
+
+|Group|File|Description|
+|---|---|---|
+|(root)|institute-guard.tsx|Wraps the whole app: no institute selected, no page — see the shell table in Overview|
+|accounts|add-institute-button.tsx|Adds an institute to an account, by invitation|
+|accounts|remove-institute-button.tsx|Removes an account's institute membership|
+|accounts|update-institute-button.tsx|Changes which institute an account is attached to|
+|accounts|institute-membership-invitations.tsx|The invitations an account has received, with accept and reject|
+|accounts|grant-super-admin-button.tsx|Promotes an account to super admin, behind a confirmation|
+|accounts|delete-account-button.tsx|Deletes an account, behind a typed confirmation|
+|filters|event-name-filter.tsx, event-type-filter.tsx, event-date-filter.tsx|Filters for the events table|
+|filters|grant-name-filter.tsx, grant-source-filter.tsx, grant-status-filter.tsx|Filters for the grants table|
+|filters|product-title-filter.tsx, product-type-filter.tsx, product-all-author-filter.tsx|Filters for the products table|
+|filters|org-name-filter.tsx, org-type-filter.tsx, org-scope-filter.tsx|Filters for the partners/organizations table|
+|filters|supervision-name-filter.tsx, level-filter.tsx|Filters for the supervisions table|
+|getters|member-grant-getter.tsx|Fetches and renders the grants attached to a member|
+|link|product-type-link.tsx, partner-type-link.tsx, partner-scope-link.tsx|Links that pre-apply a filter to a list page|
+|members|member-selector.tsx|Select control for choosing members|
+|members|member-tag.tsx|Renders a member as an antd tag|
+|navbar|_navbar.tsx|The navbar shell: branding, menu, language and account controls|
+|navbar|institute-selector.tsx|Switches the active institute; also shown by InstituteGuard when none is chosen|
+
+## Reporting UI
+
+The reports are rendered from a spec rather than hand-built, so there are only two components:
+
+|Name|File|Description|
+|---|---|---|
+|ReportView|reporting/engine/report-view.tsx|Renders a report page: its tiles, filters and selections|
+|Tiles|reporting/engine/tiles.tsx|Renders one tile — scalar, breakdown, series or table — from the metric's shape|
+
+> **Never import `src/reporting/metrics` from client code.** It pulls `PrismaClient` into the
+> browser bundle. Titles and dimension labels arrive from the API. See [[Reporting|Reporting]].
+
 ## [components/journey](https://github.com/liferesearchapp/life-research-members-portal/tree/main/src/page/journey)
+
+> ### ⚠️ Not in the product
+>
+> **The Event Journey feature was never merged.** It exists only on the unmerged
+> `life-research-members-portal-moshee` branch (commit `08a37c1`, September 2023), whose pull
+> request was closed as superseded in August 2026. There is no `journey` directory in `main`, and
+> nothing in the shipped code references `Journey` or `Expandable*`.
+>
+> Kept as a record of the design and of work done. Read it as a proposal, not as documentation of
+> behaviour you can find in the running system — and note that the branch predates React 19,
+> Next 15, and multi-institute scoping, so it would need substantial work to revive.
+
 
 ### Exploring Events: A Step-by-Step Guide
 Users can navigate to the Events tab to initiate the exploration process. Here, an array of events awaits, as depicted in the illustrative figure below:

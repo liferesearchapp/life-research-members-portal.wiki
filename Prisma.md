@@ -4,6 +4,28 @@ This document relates to the files in the [`prisma`](https://github.com/liferese
 
 [Prisma](https://www.prisma.io/) is an Object Relational Mapper (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides an interface to make type-safe database queries using TypeScript.
 
+## Version, and one rule that will bite you
+
+**`prisma` and `@prisma/client` are pinned to exactly `4.16.2`** — not a caret range. The two
+packages must agree; a mismatch produces confusing runtime errors rather than an install failure.
+Upgrade both together, deliberately.
+
+> ### Never `count()` with a relation filter on a composite-key model
+>
+> On Prisma 4 with SQL Server this emits a tuple `IN`, which SQL Server rejects outright (error
+> 4145). It fails at runtime, not at compile time, so TypeScript will happily let you write it.
+>
+> ```typescript
+> // Throws on SQL Server: memberInstitute has a composite @@id
+> db.memberInstitute.count({ where: { member: { is_active: true } } });
+>
+> // Aggregate from the single-primary-key side instead
+> db.member.count({ where: { is_active: true, institutes: { some: { instituteId } } } });
+> ```
+>
+> `findMany` and `groupBy` are fine. `src/reporting/scripts/probe-prisma.ts` re-checks which query
+> shapes SQL Server accepts, and is worth running after any Prisma upgrade.
+
 # Generating a Schema
 
 The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/schema.prisma).
@@ -33,11 +55,35 @@ With the environment variable set, Prisma will be able to perform queries on the
 
 # Updating the Schema
 
-To read the database schema run
+The schema started out database-first (`prisma db pull` against the existing SQL Server) and is now
+maintained the other way round: **`prisma/schema.prisma` is edited by hand, and a migration is
+written to match.** Both directions still work; know which one you are doing.
 
-`npx prisma db pull`
+## Changing the schema today
 
-The schema will be generated or updated within [`prisma/schema.prisma`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/schema.prisma)
+1. **Edit `prisma/schema.prisma`.** Run `npx prisma format` and `npx prisma validate`.
+2. **Write a migration** under `prisma/migrations/<timestamp>_<name>/migration.sql`. These are
+   hand-written and **idempotent** — guarded with `IF OBJECT_ID(...) IS NULL`,
+   `IF NOT EXISTS (SELECT 1 FROM sys.indexes ...)` and the like — so re-running is safe and so
+   they also work against a database created straight from the schema. Follow the existing files.
+   No `GO` separators: whichever runner applies them may send the file as one batch, so anything
+   needing its own batch (`CREATE TRIGGER`) goes through `EXEC('...')`.
+3. **Apply it locally and test it.** Point `DATABASE_URL` at a throwaway database, not at anything
+   real.
+4. **`npx prisma generate`** to regenerate the client (this also runs on `npm install` via
+   `postinstall`).
+
+## `db push` versus migrations
+
+| Command | Use for |
+|---|---|
+| `npm run db:push` (`prisma db push`) | Local and CI test databases. Creates the database if it does not exist and syncs it to the schema. **Never against real data** — it can drop columns to converge. |
+| the SQL under `prisma/migrations` | Real databases. Reviewed, idempotent, and applied deliberately. |
+| `npx prisma db pull` | Reading a schema change someone made directly in the database. |
+
+CI exercises both: the `reporting-integration` job creates a database with `db push` and then
+applies the migrations on top, which is what proves the two definitions agree. See
+[[Continuous Integration|Continuous-Integration]].
 
 Then run
 
@@ -54,7 +100,7 @@ export type account = {
   microsoft_id: string | null;
   first_name: string;
   last_name: string;
-  is_admin: boolean;
+  is_super_admin: boolean; // NOT is_admin -- institute-level rights live in instituteAdmin
   last_login: Date | null;
 };
 ```

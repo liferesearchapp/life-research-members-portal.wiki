@@ -1,17 +1,24 @@
-> ### Status: responding as of 2026-08-26
+> ### This is the operational system
 >
-> `https://life-research.herokuapp.com/` returned **HTTP 200** when last checked, and issue
-> [#25](https://github.com/liferesearchapp/life-research-members-portal/issues/25) records that
-> Heroku's own auto-deploy is enabled, so a merge to `main` ships from here without a GitHub
-> Actions step. There is no `Procfile` or `app.json` in the repository: the Node.js buildpack is
-> doing the work, configured in Heroku's own settings rather than in version control.
+> **Heroku runs the operational RIMS deployment** — the one institutes actually use. The Vercel
+> deployment described in [[Deployment on Vercel|Deployment-on-Vercel]] is a sandbox for trying
+> things out; treat this one as production, and its database as the real data.
 >
-> The Vercel deployment described in [[Deployment on Vercel|Deployment-on-Vercel]] returned
-> **HTTP 404** at the same time. If both environments are meant to exist, this wiki does not
-> currently record which is production and which is a preview — worth settling.
+> `https://life-research.herokuapp.com/` returned **HTTP 200** when checked on 2026-08-26.
 >
-> Note that CI ([[Continuous Integration|Continuous-Integration]]) does **not** verify deployment.
-> Nothing checks that a merge actually reaches Heroku in a working state.
+> Heroku's own auto-deploy is enabled, so **a merge to `main` ships to the operational system**
+> without any GitHub Actions step (issue
+> [#25](https://github.com/liferesearchapp/life-research-members-portal/issues/25) tracks moving
+> that into a workflow). There is no `Procfile` or `app.json` in the repository: the Node.js
+> buildpack does the work, configured in Heroku's settings rather than in version control.
+>
+> Two consequences worth holding onto:
+>
+> - **CI does not verify deployment.** [[Continuous Integration|Continuous-Integration]] proves the
+>   build compiles and the tests pass; nothing checks that the merge reached Heroku and came up
+>   healthy. That gap is why a deploy can be green in CI and still broken in production.
+> - **A merge is a release.** With auto-deploy on and no staging gate in between, approving a pull
+>   request is the same act as shipping to the institutes using RIMS.
 
 # Overview
 

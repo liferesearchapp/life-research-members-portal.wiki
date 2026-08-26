@@ -1,19 +1,15 @@
-> ### Status: unverified, check before relying on this
+> ### This is the sandbox, not the operational system
 >
-> This project has been deployed to **both** Vercel and Heroku at different times, and the two
-> deployment pages in this wiki have disagreed about which is current. As checked on 2026-08-26:
+> **Vercel hosts the sandbox deployment.** The operational system runs on Heroku — see
+> [[Deployment via Heroku|Deployment-via-Heroku]]. Use this environment for trying things out,
+> demonstrating, and testing changes; do not treat data here as authoritative, and do not point it
+> at the operational database.
 >
-> | Environment | URL | Response |
-> |---|---|---|
-> | Heroku | `https://life-research.herokuapp.com/` | **HTTP 200** |
-> | Vercel | `https://life-research-members-portal.vercel.app/` | **HTTP 404** |
->
-> So the Vercel URL advertised at the bottom of this page **does not currently serve the app**. The
-> deployment may have been renamed, moved to another account, or removed. There is no `vercel.json`
-> in the repository either.
->
-> The instructions below are still correct as *instructions*; treat the claim that this is where
-> RIMS lives as unconfirmed. See [[Deployment via Heroku|Deployment-via-Heroku]].
+> The URL recorded at the bottom of this page,
+> `https://life-research-members-portal.vercel.app/`, returned **HTTP 404** when checked on
+> 2026-08-26, so the sandbox appears to be down, renamed, or moved to another account. There is no
+> `vercel.json` in the repository, so the configuration lives in Vercel's own settings. Worth
+> re-pointing or removing that link.
 
 
 ## **Overview**
