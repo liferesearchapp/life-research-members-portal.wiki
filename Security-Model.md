@@ -95,9 +95,6 @@ response use only the shared safe member shape — the case where a leak sneaks 
 
 ## 5. Audit log
 
-*Landing in [#38](https://github.com/liferesearchapp/life-research-members-portal/pull/38); this
-section describes what merges with it.*
-
 Every request that changes data, and every read of a `private` route, is recorded in an
 append-only `auditEvent` table: who acted, which route, which `[id]`, the method, and the resulting
 status. Refusals are recorded too, since a run of denied attempts is exactly the pattern an audit

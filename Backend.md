@@ -292,6 +292,17 @@ async function handler(req: NextApiRequest, res: NextApiResponse<Res | string>) 
 export default handler;
 ```
 
+**If the route changes data, or serves personal data, it also has to be audited** — wrap the
+handler instead of exporting it directly, naming the action after the file's own path:
+
+```typescript
+export default withAudit(handler, { action: "update-account/[id]/grant-admin" });
+```
+
+That covers any route declaring `POST`, `PUT`, `PATCH` or `DELETE`, and any `private` route.
+Plain reads of reference or public data are deliberately *not* audited, and the architecture test
+enforces that direction too. See [[Security Model|Security-Model]].
+
 Then add the URL to
 [`src/routing/api-routes.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/routing/api-routes.ts),
 so the frontend is not hardcoding paths.

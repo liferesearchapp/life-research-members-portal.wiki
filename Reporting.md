@@ -99,10 +99,12 @@ To point the parity report at real data, use a **read-only** connection string a
 
 ## Known gaps
 
-- **Usage reporting is not real telemetry.** The Adoption page reports how stale accounts are, from
-  `account.last_login` — a single overwritten date. Logins over time, page views, and
-  who-edited-what need an audit trail; that is issue
-  [#16](https://github.com/liferesearchapp/life-research-members-portal/issues/16).
+- **The Adoption page still reads `last_login`, not the audit log.** It reports how stale accounts
+  are, from a single overwritten date. The audit log added in
+  [#16](https://github.com/liferesearchapp/life-research-members-portal/issues/16) now records who
+  did what and when (see [[Security Model|Security-Model]]), so logins over time and
+  who-edited-what are answerable from the data — but no report reads it yet. That is the obvious
+  next piece of reporting work.
 - **The Members map is a ranked list**, not a map. A bubble map compares counts poorly and would
   add a mapping dependency.
 - **`/admin-reports` inherits the app's institute-selection gate**, so a super admin must pick some

@@ -60,6 +60,7 @@ own filters — so a metric cannot pass by agreeing with itself.
 | Step | Command | Notes |
 |---|---|---|
 | Create database and push schema | `npm run db:push -- --accept-data-loss`, retried | `prisma db push` creates the SQL Server database itself, so no `sqlcmd` step is needed. Retrying it **is** the readiness probe: SQL Server accepts TCP connections before it has finished recovering its system databases, so a health check that only probes the port passes too early. |
+| Audit log integrity | `npm run audit:check` | Applies the audit migration on top of the `db push` schema (which proves the two definitions agree), writes an event through Prisma, and confirms the table refuses `UPDATE` and `DELETE` while the documented purge works. Append-only is a property of the database, and `tests/api/audit.test.ts` mocks Prisma, so nothing else can check it. |
 | Seed the fixture | `npm run db:seed` | Deterministic (fixed-seed PRNG), so CI and a laptop produce identical numbers. |
 | Institute report parity and assertions | `npm run reporting:parity` | Every institute metric, the corrected-vs-Power BI delta, institute isolation, and that every declared table column key exists in what its metric returns. |
 | Cross-institute report assertions | `npm run reporting:admin` | Every super-admin metric, plus cross-filtering: selecting an institute or a login-recency bucket must scope the whole page. |
@@ -79,7 +80,7 @@ old behaviour shows up as a failing assertion rather than as a plausible-looking
 
 ## The test suite
 
-**88 tests across 14 files**, run by [Vitest](https://vitest.dev) in two projects, because the
+**101 tests across 15 files**, run by [Vitest](https://vitest.dev) in two projects, because the
 suites need different globals:
 
 | Project | Files | Environment |
@@ -95,11 +96,12 @@ Run one project on its own with `npm run test -- --project components`.
 |---|---|---|
 | `tests/api/all-lists-auth.test.ts` | 16 | Every `all-*` list endpoint authenticates and scopes to the caller's institute |
 | `src/utils/member-search.test.ts` | 12 | Member search matches across the English *and* French fields (faculty, member type, keyword, about-me, problem), case-insensitively, with any-word behaviour for multi-word queries |
+| `tests/api/audit.test.ts` | 10 | The audit wrapper: what it records, that refusals and thrown handlers are still recorded, that a failed log write does not fail the request, and that it leaves the response object alone |
 | `tests/api/method-allowed.test.ts` | 8 | The HTTP-method gate: 405s, the `Allow` header, HEAD/GET, case handling |
 | `tests/components/nav-menu.test.tsx` | 8 | The navbar rendered in a DOM: links, French labels, loading state, active-route detection |
 | `tests/nav/nav-items.test.ts` | 7 | The role-to-menu mapping, as pure logic |
 | `tests/api/public-projections-pii.test.ts` | 7 | One test per public Prisma projection asserting it exposes no address, phone, login or `is_super_admin` field, plus a check that nested public relations use only the shared safe member shape |
-| `tests/api/route-authorization.test.ts` | 6 | **Architecture tests** — see below |
+| `tests/api/route-authorization.test.ts` | 9 | **Architecture tests** — see below |
 | `tests/api/all-members-auth.test.ts` | 6 | `all-members` requires authentication and institute access |
 | `tests/api/require-institute-access.test.ts` | 5 | The shared institute-access guard |
 | `tests/api/delete-account.test.ts` | 4 | Account deletion: the final super admin cannot be removed, concurrent deletions serialize so one survives, a target promoted mid-deletion is re-checked, and a transaction conflict is retried |
@@ -111,7 +113,7 @@ Run one project on its own with `npm run test -- --project components`.
 ### Architecture tests
 
 `tests/api/route-authorization.test.ts` is worth understanding separately. Rather than one test per
-route, it scans all **83 files** under `src/pages/api/**` and asserts properties that would
+route, it scans all **83 files** under `src/pages/api/**` and asserts three properties that would
 otherwise decay the moment they depend on someone remembering:
 
 1. **Every route gates access, or is explicitly listed as public.** 64 routes are guarded; 19 are on
@@ -122,6 +124,12 @@ otherwise decay the moment they depend on someone remembering:
    method check that runs after a query has already been issued protects nothing. It also asserts
    the declared verbs are real and unduplicated, and that no hand-rolled `req.method !==` check
    survives, so there is one mechanism rather than two that can drift.
+
+3. **Every route that mutates, or serves personal data, is audited.** 47 routes are wrapped in
+   `withAudit`: the 40 that change state, the 6 `private` routes that serve personal data, and the
+   sign-in stamp. It also asserts the reverse — that plain reference reads are *not* audited, since
+   a row per dropdown fetch would bury the rows that matter — and that each audited route names its
+   action after its own path, so actions stay unique and greppable.
 
 Currently declared: 43 `GET`, 21 `PATCH`, 10 `PUT`, 7 `DELETE`, 3 `POST` (one route accepts both
 `GET` and `POST`).
@@ -137,10 +145,10 @@ failure message says exactly what to add.
 
 | Metric | Current | Floor |
 |---|---|---|
-| Statements | 33.51% (303/904) | 31% |
-| Lines | 33.51% | 31% |
-| Branches | 79.60% (121/152) | 76% |
-| Functions | 40.47% (17/42) | 37% |
+| Statements | 37.02% (354/956) | 31% |
+| Lines | 37.02% | 31% |
+| Branches | 81.81% (144/176) | 76% |
+| Functions | 47.91% (23/48) | 37% |
 
 **The number is deliberately not a whole-repo figure.** Measured across everything, coverage is
 about 3.5% — a figure made of 200-plus React components with no tests, two one-off migration
@@ -234,20 +242,6 @@ the same words.
 If a new check should also *block* merges, it has to be added to the required status checks in the
 `Daniel Rules` ruleset (Settings → Rules → Rulesets). A job that is not listed there reports on
 pull requests but does not prevent a merge.
-
----
-
-## Pending changes
-
-One open pull request changes what is described above. Noted here so the page is not quietly wrong
-the day it merges:
-
-- **[#38](https://github.com/liferesearchapp/life-research-members-portal/pull/38) — audit log.**
-  Adds an `Audit log integrity` step to `reporting-integration` (applying the audit migration to the
-  same SQL Server, then confirming the table refuses `UPDATE` and `DELETE`), a third architecture
-  property (every route that mutates or serves personal data is wrapped in `withAudit`), and around
-  a dozen more tests. When it merges, the counts in this page need a refresh — `npm run test` and
-  the workflow file are the source of truth.
 
 ---
 
