@@ -5,6 +5,10 @@ First and foremost, we should consider improving alignment and layout for a more
 
 ## **Render Reporting**
 
+> **Partly delivered.** The portal now has built-in reporting — see [[Reporting|Reporting]].
+> What remains unbuilt from this suggestion is per-event report *generation* and downloadable
+> exports (PDF/Doc); the reporting module renders in the browser and has no export step.
+
 **Report Generation:** Create a functionality that compiles and formats event data into a report. This could include event summaries, details, related members, partners, grants, products, etc.
 
 **Download and Sharing:** Enable users to download the generated report as a downloadable file (PDF, Doc, etc.) and share it with others.

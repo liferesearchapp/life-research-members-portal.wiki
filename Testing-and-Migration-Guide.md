@@ -1,5 +1,15 @@
 # Testing and Migration Guide
 
+> **On testing:** this page covers the *manual* procedures. Automated checks now run on every
+> pull request — see [[Continuous Integration|Continuous-Integration]] for the test suite, what
+> each check catches, and what is deliberately not covered. The two are complementary: the
+> browser-driven flows below are exactly the part CI does not reach.
+>
+> **On migration:** the migration section records the one-off move to the multi-institute schema.
+> Later schema changes ship as numbered, idempotent SQL under
+> [`prisma/migrations`](https://github.com/liferesearchapp/life-research-members-portal/tree/main/prisma/migrations);
+> follow that pattern rather than the hand-written approach described here.
+
 ## Manual Testing Procedures
 
 Manual testing has been an essential part of ensuring that our new multi-institute features work as intended. Follow these steps for comprehensive testing:

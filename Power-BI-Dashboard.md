@@ -1,3 +1,25 @@
+> # ⚠️ Superseded
+>
+> **The Power BI dashboard has been replaced by reporting built into the portal.** See
+> [[Reporting|Reporting]].
+>
+> Reports now live at `/<institute>/reports` (per institute) and `/admin-reports` (cross-institute,
+> super admins). They need no Power BI licence, no desktop client, and no separate refresh: they
+> query the live database with the caller's own permissions, so an institute admin sees only their
+> own institute.
+>
+> **This page is kept as history, and for one substantive reason:** eight of the figures published
+> here were wrong, and the replacement deliberately reports different numbers. Products, grants and
+> supervisions were counted by joining to their authors, involved members, and principal
+> supervisors — which multiplied each record by the number of people attached to it, and silently
+> dropped records with nobody attached. If you are comparing an old dashboard screenshot against
+> the portal today, that is why they disagree, and the portal is the one to trust. The corrected
+> metrics are listed by `npm run reporting:validate`.
+>
+> Four measures here were DAX expressions in the `.pbix` file (grant milestone dates, event notes)
+> that could not be read back out of the compressed data model. They are *inferred* in the port,
+> not ported. Confirm against the original before quoting them.
+
 # Overview
 
 * [Instructions for Users](https://github.com/liferesearchapp/life-research-members-portal/wiki/Power-BI-Dashboard#instructions-for-users)  

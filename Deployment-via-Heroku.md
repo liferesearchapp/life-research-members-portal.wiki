@@ -1,3 +1,18 @@
+> ### Status: responding as of 2026-08-26
+>
+> `https://life-research.herokuapp.com/` returned **HTTP 200** when last checked, and issue
+> [#25](https://github.com/liferesearchapp/life-research-members-portal/issues/25) records that
+> Heroku's own auto-deploy is enabled, so a merge to `main` ships from here without a GitHub
+> Actions step. There is no `Procfile` or `app.json` in the repository: the Node.js buildpack is
+> doing the work, configured in Heroku's own settings rather than in version control.
+>
+> The Vercel deployment described in [[Deployment on Vercel|Deployment-on-Vercel]] returned
+> **HTTP 404** at the same time. If both environments are meant to exist, this wiki does not
+> currently record which is production and which is a preview — worth settling.
+>
+> Note that CI ([[Continuous Integration|Continuous-Integration]]) does **not** verify deployment.
+> Nothing checks that a merge actually reaches Heroku in a working state.
+
 # Overview
 
 [Heroku](https://www.heroku.com/) is a cloud application platform that allows for hosting web applications and automatic redeployment from Github on push. 

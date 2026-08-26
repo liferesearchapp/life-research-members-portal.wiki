@@ -61,9 +61,7 @@ The authorization flow is as follows:
 
 # Database
 
-The database schema contains a single table related to authentication: `account`.
-
-It has the following structure:
+Authentication itself lives in one table, `account`:
 
 ```sql
 [id] [int] NOT NULL, /* Primary Key, Auto Incrementing */
@@ -71,11 +69,32 @@ It has the following structure:
 [microsoft_id] [nvarchar](255) NULL,
 [first_name] [nvarchar](255) NOT NULL,
 [last_name] [nvarchar](255) NOT NULL,
-[is_admin] [bit] NOT NULL, /* Default 0 */
+[is_super_admin] [bit] NOT NULL, /* Default 0 */
 [last_login] [date] NULL,
 ```
 
-Adding a `first_name`, `last_name`, and `login_email` to this table is all that's needed to register a new account.
+Adding a `first_name`, `last_name`, and `login_email` is all that is needed to register an account.
+
+## Roles are not a single column
+
+**There is no `is_admin` column.** Earlier versions of this page described one, and code written
+against it will not compile. Authorization is answered from three places:
+
+| Role | Where it lives | Scope |
+|---|---|---|
+| Super admin | `account.is_super_admin` | The whole system, every institute |
+| Institute admin | a row in `instituteAdmin` (`accountId` + `instituteId`) | One institute per row |
+| Member | a row in `memberInstitute`, via the account's `member` record | One institute per row |
+
+Two consequences worth knowing, because they trip people up:
+
+- **An institute admin need not be a member.** The `instituteAdmin` table used to hang off
+  `memberId` and was decoupled to reference `accountId` directly, so administering an institute no
+  longer implies a member profile in it. An account can therefore administer an institute it has no
+  membership of.
+- **These are per-institute.** "Is this user an admin?" is not a well-formed question; "is this
+  user an admin *of this institute*?" is. That is what the helpers below answer, and why routes
+  should call them rather than inspect the fields directly.
 
 # Azure Tenant
 
@@ -180,29 +199,55 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<PrivateMemberDBRes | string>
 ) {
+  if (!methodAllowed(req, res, ["GET"])) return; // declared verbs, first
+
+  if (!req.query.id || typeof req.query.id !== "string")
+    return res.status(400).send("Member ID is required.");
+
   const id = parseInt(req.query.id);
 
   const currentAccount = await getAccountFromRequest(req, res);
-  if (!currentAccount) return; // getAccountFromRequest will have already sent the response
+  if (!currentAccount) return; // getAccountFromRequest has already sent the response
 
-  // Must be an admin or own the member account
-  const authorized =
-    currentAccount.is_admin ||
-    (currentAccount.member && currentAccount.member.id === id);
-
-  // Not Authorized 😡 Respond with 401, don't forget to return!
-  if (!authorized)
-    return res
-      .status(401)
-      .send(
-        "You are not authorized to view this member's private information."
-      );
-
-  // Authorized 😄 Get data from database
   const member = await getPrivateMemberInfo(id);
+  if (!member) return res.status(400).send("Member not found. ID: " + id);
+
+  // Either this is the caller's own member record, or the caller has access to at least one
+  // institute the member belongs to. Note the question is per-institute: there is no global
+  // "is admin" to test.
+  if (
+    !assertAuthorized(
+      res,
+      isCurrentMember(currentAccount, id) ||
+        hasAnyInstituteAccess(
+          currentAccount,
+          member.institutes.map((entry) => entry.instituteId)
+        ),
+      "You are not authorized to view this member's private information."
+    )
+  )
+    return;
+
   return res.status(200).send(member);
 }
 ```
+
+`assertAuthorized` sends the `401` and returns `false`, so the guard reads as one expression and a
+route cannot forget the response. The predicates it takes live in
+[`src/utils/api/authorization.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/utils/api/authorization.ts):
+
+| Helper | Answers |
+|---|---|
+| `hasAdministrativeRole(account)` | Is this a super admin, or an admin of *any* institute? |
+| `hasAnyInstituteAccess(account, ids)` | Does the caller reach at least one of these institutes? |
+| `hasAllInstituteAccess(account, ids)` | Does the caller reach *every* one of them? |
+| `canAccessAccount(account, target, opts)` | May the caller act on this account? (`allowSelf` for self-service) |
+| `isCurrentMember`, `isProductAuthor`, `isGrantParticipant`, `isPrincipalSupervisor` | Ownership of a particular record |
+| `getVisibleInstituteIds(account)` | The institutes the caller may read, for scoping a query |
+
+For list endpoints there is a single shared guard,
+`requireInstituteAccess`, which resolves the institute from the request and refuses callers who
+cannot reach it. Prefer it over open-coding the same check.
 
 `getAccountFromRequest` will return the first user in the database that matches the ID **OR** email returned by the MS Graph API. This is because of two possible cases:
 

@@ -28,6 +28,29 @@ The schema for **Supervisions**
 
 The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
 
+## Tables added since these diagrams were drawn
+
+The diagrams above predate multi-institute support and later work, so they do not show the
+following. The schema itself —
+[`prisma/schema.prisma`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/prisma/schema.prisma),
+currently **55 models** — is the authoritative version.
+
+| Table | Purpose |
+|---|---|
+| `institute` | The tenant. Grants, events and supervisions belong to exactly one; members, products and organizations can belong to several. |
+| `memberInstitute`, `productInstitute`, `organizationInstitute` | The join tables that make those three shared across institutes. |
+| `instituteAdmin` | Administrative rights, keyed by **`accountId` + `instituteId`**. It previously hung off `memberId`; that was decoupled, so an institute admin no longer has to be a member. See [[Authentication\|Authentication]]. |
+| `instituteMembershipInvitation` | Invitations to join an institute, with pending / accepted / rejected state, so an admin cannot unilaterally attach an existing account to their institute. |
+| `instituteTopic` | Which grant topics an institute has enabled, with an `is_active` flag. |
+
+Two things follow from the two-tier ownership that are easy to get wrong when writing a query:
+
+- **A count of shared entities is not a sum over institutes.** A product belonging to three
+  institutes is one product, and adding per-institute counts double-counts it.
+- **Never `count()` with a relation filter on a composite-key model** under Prisma 4 + SQL Server.
+  It emits a tuple `IN` that SQL Server rejects (error 4145). Aggregate from the single-primary-key
+  side instead; `src/reporting/scripts/probe-prisma.ts` re-checks this if Prisma is upgraded.
+
 For creating these diagrams, [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier. Drawing the diagram is very helpful when designing relationships.
 
 Note that **Database Diagrams** can be also generated using **Microsoft SQL Server Management Studio** by adding the desired relations:
@@ -45,6 +68,13 @@ The database password is only visible when it is first created, however it can b
 If making a new database, ensure the _Compute and Storage_ setting is set to _DTU based purchasing model_ -> _basic_ to minimize cost.
 
 # Connect with Power BI
+
+> **Superseded for reporting.** The portal now reports on its own data — see [[Reporting|Reporting]]
+> — so Power BI is no longer needed to answer the questions this section was written for, and the
+> figures it produced for products, grants and supervisions were inflated by join multiplication
+> ([[Power BI Dashboard|Power-BI-Dashboard]] explains). The steps below remain valid if you want to
+> connect a BI tool for ad-hoc analysis; treat them as "how to attach a read-only client", not as
+> the reporting path.
 
 1. Open Power BI Desktop, click "**Home -> Get Data -> More**". Then, click "**Azure -> Azure SQL Database -> Connect**".
 

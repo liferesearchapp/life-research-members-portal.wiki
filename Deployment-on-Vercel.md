@@ -1,3 +1,20 @@
+> ### Status: unverified, check before relying on this
+>
+> This project has been deployed to **both** Vercel and Heroku at different times, and the two
+> deployment pages in this wiki have disagreed about which is current. As checked on 2026-08-26:
+>
+> | Environment | URL | Response |
+> |---|---|---|
+> | Heroku | `https://life-research.herokuapp.com/` | **HTTP 200** |
+> | Vercel | `https://life-research-members-portal.vercel.app/` | **HTTP 404** |
+>
+> So the Vercel URL advertised at the bottom of this page **does not currently serve the app**. The
+> deployment may have been renamed, moved to another account, or removed. There is no `vercel.json`
+> in the repository either.
+>
+> The instructions below are still correct as *instructions*; treat the claim that this is where
+> RIMS lives as unconfirmed. See [[Deployment via Heroku|Deployment-via-Heroku]].
+
 
 ## **Overview**
 Vercel is a modern web hosting platform optimized for Next.js applications. It simplifies deployment and provides features like automatic integration with Git repositories, serverless functions, and analytics.

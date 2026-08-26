@@ -33,19 +33,34 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<RegisterAccountRes | string>
 ) {
+  // Declared verbs first: without this the handler would also run on GET.
+  if (!methodAllowed(req, res, ["PUT"])) return;
+
   const params: RegisterAccountParams = req.body;
   const { login_email, first_name, last_name, is_admin } = params;
 
   const currentUser = await getAccountFromRequest(req, res);
   if (!currentUser) return;
 
-  if (!currentUser.is_admin)
-    return res.status(401).send("You are not authorized to register accounts.");
+  // Administrative role AND access to every institute the new account is being added to.
+  if (
+    !assertAuthorized(
+      res,
+      hasAdministrativeRole(currentUser) &&
+        hasAllInstituteAccess(currentUser, params.institute_id),
+      "You are not authorized to register accounts."
+    )
+  )
+    return;
 
   const newUser = await registerAccount(params);
   return res.status(200).send(newUser);
 }
 ```
+
+> **Note on `is_admin`.** Above it is a field of the *request body*. It is **not** a column on
+> `account`: administrative rights live in the `instituteAdmin` join table, plus a single
+> `is_super_admin` flag. See [[Authentication|Authentication]].
 
 Parameterized routes can be created using square brackets in the file name. For example exporting a function from `src/pages/api/account/[id].ts` allows calling an endpoint like `<domain root>/api/account/123` where the parameter `id` is `123`.
 
@@ -60,63 +75,228 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<AccountDBRes | string>
 ) {
+  if (!methodAllowed(req, res, ["GET"])) return;
+
+  if (!req.query.id || typeof req.query.id !== "string")
+    return res.status(400).send("Account ID is required.");
+
   const id = parseInt(req.query.id);
 
   const currentAccount = await getAccountFromRequest(req, res);
   if (!currentAccount) return;
 
-  const authorized = currentAccount.is_admin || currentAccount.id === id;
-  if (!authorized)
-    return res
-      .status(401)
-      .send("You are not authorized to view this account information.");
-
   const account = await getAccountById(id);
   if (!account) return res.status(400).send("Account not found. ID: " + id);
+
+  // canAccessAccount weighs super admin, shared-institute administration, and (with allowSelf)
+  // the caller's own account. Do not re-derive this per route -- it is easy to get subtly wrong.
+  if (
+    !assertAuthorized(
+      res,
+      canAccessAccount(currentAccount, account, { allowSelf: true }),
+      "You are not authorized to view this account information."
+    )
+  )
+    return;
 
   return res.status(200).send(account);
 }
 ```
 
-# Member API Reference Examples
+# API Reference
 
-Here is a table of all API routes, their function, the expected contents of the request body, whether or not the access token needs to be passed in an authorization header, and what users are authorized to call the endpoint:
+Generated from the route files themselves, so it does not drift the way the previous hand-written
+table did. **83 routes**: 64 require a bearer token, 19 are anonymous by design.
 
-Notes:
+Read it with three things in mind, all of which are enforced by
+[`tests/api/route-authorization.test.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/tests/api/route-authorization.test.ts)
+rather than by convention:
 
-- **These API routes were designed with a small database in mind, they do not have limits to the number of rows they return.**
-- Admins are prevented from performing actions that may make their own account inaccessible. This ensures there is always at least one admin account.
+1. **Auth.** `token` means the route calls `getAccountFromRequest` (or a guard that does).
+   `anonymous` means it is on a reviewed allowlist, with the stated reason. A route that is
+   neither fails CI.
+2. **Methods.** Every route declares the verbs it implements as the first statement of its
+   handler, and answers anything else with `405` and an `Allow` header. See
+   [[Security Model|Security-Model]].
+3. **Institute scope.** "scoped to the caller's institute" means the route goes through
+   `requireInstituteAccess`, so an admin of institute A cannot read institute B's rows by asking.
 
-| Name                             | Route                                    | Function                                                                                 | Expected Body                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Auth Header | Authorized Users                             |
-| -------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- | -------------------------------------------- |
-| All Members                      | /api/all-members                         | Retrieves all active members and their public info                                       | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | No          | Admins, Members                                          |
-| All Accounts                     | /api/all-accounts                        | Retrieves all accounts and all connected data                                            | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins                                       |
-| Register Account                 | /api/register-account                    | Registers an account                                                                     | { login_email: string; first_name: string; last_name: string; is_admin?: boolean; is_member?: boolean; }                                                                                                                                                                                                                                                                                                                                                                       | Yes         | Admins                                       |
-| Active Account                   | /api/active-account                      | Retrieves an account and all connected data using an access token                        | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Members                                         |
-| Active Account Update Last Login | /api/active-account                      | Like Active Account but also updates the last login of the account to the current time   | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Members                                         |
-| Account                          | /api/account/[id]                        | Retrieves an account and all connected data given the account id                         | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Account with matching account id     |
-| Public Member Info               | /api/member/[id]/public                  | Retrieves public member information given a member id                                    | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | No          | Admins, Members                                          |
-| Private Member Info              | /api/member/[id]/private                 | Retrieves private member information given a member id                                   | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Account with matching member id      |
-| Delete Account                   | /api/delete-account/[id]                 | Deletes an account given the account id                                                  | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins with account id NOT matching given id |
-| Update Account Name              | /api/update-account/[id]/name            | Updates first and last name of an account given the account id                           | { first_name?: string; last_name?: string }                                                                                                                                                                                                                                                                                                                                                                                                                                    | Yes         | Admins                                       |
-| Update Account Email             | /api/update-account/[id]/email           | Updates email of an account given the account id                                         | { login_email: string }                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Yes         | Admins with account id NOT matching given id |
-| Update Account Grant Admin       | /api/update-account/[id]/grant-admin     | Grants admin privileges to an account given the account id                               | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins                                       |
-| Update Account Remove Admin      | /api/update-account/[id]/remove-admin    | Removes admin privileges of an account given the account id                              | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins with account id NOT matching given id |
-| Update Account Register Member   | /api/update-account/[id]/register-member | Registers this account as a member (creates entry in member table and assigns member id) | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Accounts with matching account id    |
-| Update Account Delete Member     | /api/update-account/[id]/delete-member   | Deletes an account's information from the member table given an account id               | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins                                       |
-| Update Member Public             | /api/update-member/[id]/public           | Updates a member's public information given a member id                                  | {first_name?: string; last_name?: string; about_me_en: string; about_me_fr: string; faculty_id?: number \| null; type_id?: number \| null; work_email?: string; work_phone?: string; website_link?: string; twitter_link?: string; linkedin_link?: string; cv_link?: string; facebook_link?: string; tiktok_link?: string; deleteProblems?: number[]; addProblems?: {name_en: string \| null; name_fr: string \| null;}[]; deleteKeywords?: number[]; addKeywords?: number[];} | Yes         | Admins, Account with matching member id      |
-| Update Member Private            | /api/update-member/[id]/private          | Updates a member's private information given a member id                                 | { address?: string; city?: string; province?: string; country?: string; postal_code?: string; mobile_phone?: string; date_joined?: string \| null; activate?: boolean; deactivate?: boolean;}                                                                                                                                                                                                                                                                                  | Yes         | Admins, Account with matching member id      |
-| Update Member Insight            | /api/update-member/[id]/insight          | Updates a member's insight information given a member id                                 | {interview_date?: string \| null; about_member?: string; about_promotions?: string; dream?: string; how_can_we_help?: string; admin_notes?: string; other_notes?: string;}                                                                                                                                                                                                                                                                                                     | Yes         | Admins, Account with matching member id      |
-| Update Keyword                   | /api/update-keyword/[id]                 | Updates a keyword given a keyword id                                                     | {name_en: string \| null; name_fr: string \| null;}                                                                                                                                                                                                                                                                                                                                                                                                                            | Yes         | Admins, Members                              |
-| Register Keyword                 | /api/register-keyword                    | Registers a new keyword                                                                  | { name_en: string; name_fr: string }                                                                                                                                                                                                                                                                                                                                                                                                                                           | Yes         | Admins, Members                              |
-| All Keywords                     | /api/all-keywords                        | Gets all keywords                                                                        | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | No          | Admins, Members                                          |
-| All Faculties                    | /api/all-faculties                       | Gets all faculties                                                                       | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | No          | Admins, Members                                          |
-| All Member Types                 | /api/all-member-types                    | Gets all member types                                                                    | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | No          | Admins, Members                                         |
-| All Institutes     | `/api/all-institutes`                             | Retrieves all institutes and their details        | None          | No          | Admins, Super Admins |
-| Register Institute | `/api/register-institute`                         | Registers a new institute                         | `{ name: string; urlIdentifier: string; description_en?: string; description_fr?: string; }` | Yes | Super Admins |
-| Member Institute   | `/api/member-institute`                           | Retrieves all institutes associated with a member | None          | Yes         | Admins, Super Admins, Members |
-| Add Institute      | `/api/update-account/{id}/add-institute`          | Adds an institute to a specific member/account    | `{ instituteId: number; }` | Yes | Super Admins, Admins |
-| Remove Institute   | `/api/update-account/{id}/remove-institute`       | Removes an institute from a specific member/account | `{ instituteId: number; }` | Yes | Super Admins, Admins |
+> **These routes were designed with a small database in mind: they do not paginate.** That was
+> true when this page was first written and it is still true.
+
+### Accounts
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/account/[id]` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/active-account` | `GET` | **token** | authenticated |
+| `/api/active-account/update-last-login` | `POST` | **token** | authenticated |
+| `/api/delete-account/[id]` | `DELETE` | **token** | authenticated |
+| `/api/update-account/[id]/add-institute` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/delete-member` | `DELETE` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/email` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/grant-admin` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/grant-super-admin` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/name` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/register-member` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/remove-admin` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/remove-institute` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-account/[id]/respond-institute-invitation` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Members
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/member/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/member/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-member/[id]/insight` | `PATCH` | **token** | authenticated |
+| `/api/update-member/[id]/private` | `PATCH` | **token** | authenticated |
+| `/api/update-member/[id]/public` | `PATCH` | **token** | authenticated |
+
+### Institutes
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/institute/[id]` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/update-institute-topic/[id]` | `PATCH` | **token** | authenticated; per-action authorization |
+| `/api/update-institute/[id]/private` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Lists and lookups
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/all-accounts` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/all-event-types` | `GET` | anonymous | reference lookup (event types) |
+| `/api/all-events` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-faculties` | `GET` | anonymous | reference lookup (faculties) |
+| `/api/all-grants` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-institutes` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/all-keywords` | `GET` | anonymous | reference lookup (keywords) |
+| `/api/all-levels` | `GET` | anonymous | reference lookup (supervision levels) |
+| `/api/all-member-types` | `GET` | anonymous | reference lookup (member types) |
+| `/api/all-members` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-org-scopes` | `GET` | anonymous | reference lookup (organization scopes) |
+| `/api/all-org-types` | `GET` | anonymous | reference lookup (organization types) |
+| `/api/all-organizations` | `GET` | **token** | authenticated |
+| `/api/all-partners` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-product-titles` | `GET` | **token** | authenticated |
+| `/api/all-product-types` | `GET` | anonymous | reference lookup (product types) |
+| `/api/all-products` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-sources` | `GET` | anonymous | reference lookup (grant sources) |
+| `/api/all-statuses` | `GET` | anonymous | reference lookup (grant statuses) |
+| `/api/all-supervisions` | `GET` | **token** | authenticated; scoped to the caller's institute |
+| `/api/all-targets` | `GET` | anonymous | reference lookup (targets) |
+| `/api/all-topics` | `GET` | anonymous | reference lookup (topics) |
+| `/api/public-counts` | `GET` | anonymous | counts only; no rows, no PII |
+
+### Products
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/delete-product/[id]` | `DELETE` | **token** | authenticated |
+| `/api/product/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/product/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-product/[id]/admin` | `PATCH` | **token** | authenticated |
+| `/api/update-product/[id]/private` | `PATCH` | **token** | authenticated |
+| `/api/update-product/[id]/public` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Grants
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/delete-grant/[id]` | `DELETE` | **token** | authenticated; per-action authorization |
+| `/api/grant/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/grant/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-grant/[id]/public` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Events
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/delete-event/[id]` | `DELETE` | **token** | authenticated; per-action authorization |
+| `/api/event/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/event/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-event/[id]/public` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Supervisions
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/delete-supervision/[id]` | `DELETE` | **token** | authenticated; per-action authorization |
+| `/api/supervision/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/supervision/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-supervision/[id]/public` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Partners
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/delete-partner/[id]` | `DELETE` | **token** | authenticated; per-action authorization |
+| `/api/partner/[id]/private` | `GET` | **token** | authenticated; per-action authorization |
+| `/api/partner/[id]/public` | `GET` | anonymous | public profile page; safe projection |
+| `/api/update-partner/[id]/public` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Registration
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/register-account` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-event` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-grant` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-institute` | `POST` | **token** | authenticated |
+| `/api/register-keyword` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-partner` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-partner-member` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-product` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-supervision` | `PUT` | **token** | authenticated; per-action authorization |
+| `/api/register-supervision-member` | `PUT` | **token** | authenticated; per-action authorization |
+
+### Updates
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/update-keyword/[id]` | `PATCH` | **token** | authenticated; per-action authorization |
+
+### Reporting
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/reporting/[instituteId]/[pageId]` | `GET` | **token** | authenticated; reporting scope check |
+| `/api/reporting/admin/[pageId]` | `GET` | **token** | authenticated; reporting scope check |
+
+### Other
+
+| Route | Methods | Auth | Notes |
+|---|---|---|---|
+| `/api/institute-selector` | `GET` | **token** | authenticated |
+| `/api/institute-topics` | `GET, POST` | **token** | authenticated; per-action authorization |
+| `/api/member-institute` | `GET` | **token** | authenticated |
+
+
+## Adding a route
+
+A new file under `src/pages/api` becomes an endpoint automatically, which is exactly why the
+checks above exist — nothing stops an unguarded file from being served. A new route needs, at
+minimum:
+
+```typescript
+async function handler(req: NextApiRequest, res: NextApiResponse<Res | string>) {
+  if (!methodAllowed(req, res, ["GET"])) return;      // 1. declare the verbs, first
+
+  const currentAccount = await getAccountFromRequest(req, res);  // 2. authenticate
+  if (!currentAccount) return;
+
+  // 3. authorize: assertAuthorized(...) or requireInstituteAccess(...) as appropriate
+}
+
+export default handler;
+```
+
+Then add the URL to
+[`src/routing/api-routes.ts`](https://github.com/liferesearchapp/life-research-members-portal/blob/main/src/routing/api-routes.ts),
+so the frontend is not hardcoding paths.
+
+CI will tell you if you have missed a step, and the failure message names the fix.
 
 # Event journey
 
