@@ -11,6 +11,7 @@ Here is a list of sections in the order they are meant to be read:
 |Section|Description|
 |---|---|
 |[[Local Development\|Local Development]]|Instructions and recommendations on how to set up a local development environment and add features|
+|[[Continuous Integration\|Continuous-Integration]]|What CI runs on every pull request: the jobs, the checks, the test suite and where it lives, and what is deliberately not covered|
 |[[Database\|Database]]|A description of the existing database and how to modify it|
 |[[Prisma\|Prisma]]|A description of the Prisma ORM and how to use it|
 |[[Authentication\|Authentication]]|A description of authentication at every layer|
